@@ -62,7 +62,7 @@
                             Padding="10,8"
                             HorizontalAlignment="Stretch"/>
 
-                    <Button Content="+ Добавить"
+                    <Button Content="+ Добавить фильм"
                             Background="#E0E0E0"
                             CornerRadius="20"
                             BorderThickness="0"
@@ -85,7 +85,7 @@
                                         Padding="10,8"
                                         HorizontalAlignment="Stretch"
                                         FirstDayOfWeek="Monday"
-                                        Watermark="Выберите дату"/>
+                                        Watermark="Выберите дату выхода"/>
 
                     <!-- Авторы как выпадающий список (без привязок) -->
                     <ComboBox SelectedIndex="0"
