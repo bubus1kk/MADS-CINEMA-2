@@ -1,5 +1,5 @@
 using System;
-using CinemaProject.Models;
+using CinemaProjectt.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
