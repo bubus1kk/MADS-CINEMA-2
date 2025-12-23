@@ -1,308 +1,196 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:Class="CinemaProjectt.Views.MainWindow"
-        Title="Сервис поиска фильмов"
-        Background="#800020"
-        RequestedThemeVariant="Light">
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="clr-namespace:CinemaProjectt.ViewModels"
+		xmlns:models="clr-namespace:CinemaProjectt.Models"
+		x:Class="CinemaProjectt.Views.MainWindow"
+		Title="Сервис поиска фильмов"
+		Background="#800020"
+		RequestedThemeVariant="Light"
+		x:DataType="vm:MainWindowViewModel">
 
-    <Grid>
-        <!-- Верхняя часть: поиск -->
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="*"/>
-        </Grid.RowDefinitions>
+	<Grid>
+		<!-- Верхняя часть: поиск -->
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
 
-        <!-- 🔍 Панель поиска -->
-        <StackPanel Grid.Row="0"
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    Margin="0,20,0,10">
-            <TextBox Watermark ="Фильмы, сериалы"
-                     Width="300"
-                     Height="40"
-                     CornerRadius="20"
-                     Margin="0,0,10,0"
-                     FontSize="14"/>
-            <Button Width="42"
-                    Height="42"
-                    CornerRadius="20"
-                    Background="White"
-                    BorderThickness="0">
-                    <Image Source="/Assets/Icons/search.png" Width="28" Height="28"/>
-            </Button>
-        </StackPanel>
+		<!-- 🔍 Панель поиска -->
+		<StackPanel Grid.Row="0"
+					Orientation="Horizontal"
+					HorizontalAlignment="Center"
+					Margin="0,20,0,10">
+			<TextBox Text="{Binding SearchQuery}"
+					 Watermark="Фильмы, сериалы"
+					 Width="300"
+					 Height="40"
+					 CornerRadius="20"
+					 Margin="0,0,10,0"
+					 FontSize="14"/>
+			<Button Command="{Binding SearchFilmsCommand}"
+					Width="42"
+					Height="42"
+					CornerRadius="20"
+					Background="White"
+					BorderThickness="0">
+				<Image Source="/Assets/Icons/search.png" Width="28" Height="28"/>
+			</Button>
+		</StackPanel>
 
-        <!-- Основной контент -->
-        <Grid Grid.Row="1">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
+		<!-- Основной контент -->
+		<Grid Grid.Row="1" ColumnSpacing="15">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
 
-            <!-- 🧭 Боковое меню -->
-            <Border Grid.Column="0"
-                    Background="White"
-                    CornerRadius="20"
-                    Margin="20,0,10,20"
-                    Padding="15"
-                    VerticalAlignment="Top"
-                    HorizontalAlignment="Left"
-                    Height="300">
+			<!-- 🧭 Боковое меню -->
+			<Border Grid.Column="0"
+					Background="White"
+					CornerRadius="20"
+					Margin="20,0,0,20"
+					Padding="15"
+					HorizontalAlignment="Left"
+					VerticalAlignment="Top"
+					Width="300"
+					Height="400">
 
-                <StackPanel Spacing="12" MinWidth="150">
-                    <TextBlock Text="Главная"
-                               FontSize="18"
-                               FontWeight="Bold"
-                               HorizontalAlignment="Center"/>
+				<Grid RowDefinitions="*,*,*,*,*,*,*">
+					<TextBlock Grid.Row="0"
+							   Text="Главная"
+							   FontSize="18"
+							   FontWeight="Bold"
+							   HorizontalAlignment="Center"
+							   VerticalAlignment="Center"/>
 
-                    <Button Content="⭐ Избранное"
-                            Background="#E0E0E0"
-                            CornerRadius="20"
-                            BorderThickness="0"
-                            Padding="10,8"
-                            HorizontalAlignment="Stretch"/>
+					<Button Grid.Row="1"
+							Command="{Binding NavigateToFavoritesCommand}"
+							Content="⭐ Избранное"
+							Background="#E0E0E0"
+							CornerRadius="20"
+							BorderThickness="0"
+							Padding="10,8"
+							HorizontalAlignment="Stretch"
+							VerticalAlignment="Center"/>
 
-                    <Button Content="+ Добавить фильм"
-                            Background="#E0E0E0"
-                            CornerRadius="20"
-                            BorderThickness="0"
-                            Padding="10,8"
-                            HorizontalAlignment="Stretch"/>
+					<Button Grid.Row="2"
+							Command="{Binding AddNewFilmCommand}"
+							Content="+ Добавить фильм"
+							Background="#E0E0E0"
+							CornerRadius="20"
+							BorderThickness="0"
+							Padding="10,8"
+							HorizontalAlignment="Stretch"
+							VerticalAlignment="Center"/>
 
-                    <Button Content="🕒 Недавние"
-                            Background="#E0E0E0"
-                            CornerRadius="20"
-                            BorderThickness="0"
-                            Padding="10,8"
-                            HorizontalAlignment="Stretch"/>
+					<Button Grid.Row="3"
+							Command="{Binding NavigateToRecentCommand}"
+							Content="🕒 Недавние"
+							Background="#E0E0E0"
+							CornerRadius="20"
+							BorderThickness="0"
+							Padding="10,8"
+							HorizontalAlignment="Stretch"
+							VerticalAlignment="Center"/>
 
-                    <!-- Дата как календарь (без привязок) -->
-                    <CalendarDatePicker 
-                                        Background="#F5F5F5"
-                                        CornerRadius="10"
-                                        BorderBrush="#DDDDDD"
-                                        BorderThickness="1"
-                                        Padding="10,8"
-                                        HorizontalAlignment="Stretch"
-                                        FirstDayOfWeek="Monday"
-                                        Watermark="Выберите дату выхода"/>
+					<!-- Дата как календарь -->
+					<CalendarDatePicker Grid.Row="4"
+										SelectedDate="{Binding SelectedDate}"
+										Background="#F5F5F5"
+										CornerRadius="10"
+										BorderBrush="#DDDDDD"
+										BorderThickness="1"
+										Padding="10,8"
+										HorizontalAlignment="Stretch"
+										FirstDayOfWeek="Monday"
+										Watermark="Выберите дату выхода"
+										VerticalAlignment="Center"/>
 
-                    <!-- Авторы как выпадающий список (без привязок) -->
-                    <ComboBox SelectedIndex="0"
-                              Background="#F5F5F5"
-                              CornerRadius="10"
-                              BorderBrush="#DDDDDD"
-                              BorderThickness="1"
-                              Padding="10,8"
-                              HorizontalAlignment="Stretch">
-                        <ComboBoxItem>
-                            <StackPanel Orientation="Horizontal" Spacing="5">
-                                <Image Source="/Assets/Authors/tarantino.jpg" Width="20" Height="20"/>
-                                <TextBlock Text="Квентин Тарантино"/>
-                            </StackPanel>
-                        </ComboBoxItem>
-                        <ComboBoxItem>
-                            <StackPanel Orientation="Horizontal" Spacing="5">
-                                <Image Source="/Assets/Authors/nolan.jpg" Width="20" Height="20"/>
-                                <TextBlock Text="Кристофер Нолан"/>
-                            </StackPanel>
-                        </ComboBoxItem>
-                        <ComboBoxItem>
-                            <StackPanel Orientation="Horizontal" Spacing="5">
-                                <Image Source="/Assets/Authors/spielberg.jpg" Width="20" Height="20"/>
-                                <TextBlock Text="Стивен Спилберг"/>
-                            </StackPanel>
-                        </ComboBoxItem>
-                        <ComboBoxItem>
-                            <StackPanel Orientation="Horizontal" Spacing="5">
-                                <Image Source="/Assets/Authors/kameron.jpg" Width="20" Height="20"/>
-                                <TextBlock Text="Джеймс Кэмерон"/>
-                            </StackPanel>
-                        </ComboBoxItem>
-                    </ComboBox>
-                </StackPanel>
-            </Border>
+					<!-- Авторы как выпадающий список -->
+					<ComboBox Grid.Row="5"
+							  ItemsSource="{Binding Authors}"
+							  SelectedItem="{Binding SelectedAuthor}"
+							  Background="#F5F5F5"
+							  CornerRadius="10"
+							  BorderBrush="#DDDDDD"
+							  BorderThickness="1"
+							  Padding="10,8"
+							  HorizontalAlignment="Stretch"
+							  VerticalAlignment="Center">
+						<ComboBox.ItemTemplate>
+							<DataTemplate x:DataType="models:Author">
+								<StackPanel Orientation="Horizontal" Spacing="5">
+									<Image Source="{Binding ImagePath}" Width="20" Height="20"/>
+									<TextBlock Text="{Binding Name}"/>
+								</StackPanel>
+							</DataTemplate>
+						</ComboBox.ItemTemplate>
+					</ComboBox>
 
-            <!-- 🎬 Фильмы с прокруткой -->
-            <ScrollViewer Grid.Column="1"
-                          Margin="10,0,20,20"
-                          HorizontalScrollBarVisibility="Disabled"
-                          VerticalScrollBarVisibility="Auto">
+					<TextBlock Grid.Row="6"
+							   FontSize="12"
+							   TextWrapping="Wrap"
+							   HorizontalAlignment="Center"
+							   Margin="5"/>
+				</Grid>
+			</Border>
 
-                <WrapPanel Orientation="Horizontal" Margin="5">
-                    <!-- Карточка 1 -->
-                    <Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Margin="0,0,15,15">
-                        <StackPanel>
-                            <!-- Изображение фильма с закруглением -->
-                            <Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
-                                <Image Source="/Assets/Images/nachalo.jpg" 
-                                       Stretch="UniformToFill"
-                                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
-                            </Border>
-                            <TextBlock Text="Начало"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,5"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"/>
-                            <!-- Кнопки с иконками -->
-                            <StackPanel Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Margin="0,5,10,0">
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в избранное">
-                                    <Image Source="/Assets/Icons/favorites.png" Width="20" Height="20"/>
-                                </Button>
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в недавние">
-                                    <Image Source="/Assets/Icons/clock.png" Width="20" Height="20"/>
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
+			<!-- 🎬 Фильмы с прокруткой -->
+			<ScrollViewer Grid.Column="1"
+						  Margin="0,0,20,20"
+						  HorizontalScrollBarVisibility="Disabled"
+						  VerticalScrollBarVisibility="Auto">
 
-                    <!-- Карточка 2 -->
-                    <Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Margin="0,0,15,15">
-                        <StackPanel>
-                            <Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
-                                <Image Source="/Assets/Images/interstellar.jpg" 
-                                       Stretch="UniformToFill"
-                                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
-                            </Border>
-                            <TextBlock Text="Интерстеллар"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,5"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"/>
-                            <StackPanel Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Margin="0,5,10,0">
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в избранное">
-                                    <Image Source="/Assets/Icons/favorites.png" Width="20" Height="20"/>
-                                </Button>
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в недавние">
-                                    <Image Source="/Assets/Icons/clock.png" Width="20" Height="20"/>
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Карточка 3 -->
-                    <Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Margin="0,0,15,15">
-                        <StackPanel>
-                            <Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
-                                <Image Source="/Assets/Images/matrix.jpg" 
-                                       Stretch="UniformToFill"
-                                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
-                            </Border>
-                            <TextBlock Text="Матрица"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,5"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"/>
-                            <StackPanel Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Margin="0,5,10,0">
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в избранное">
-                                    <Image Source="/Assets/Icons/favorites.png" Width="20" Height="20"/>
-                                </Button>
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в недавние">
-                                    <Image Source="/Assets/Icons/clock.png" Width="20" Height="20"/>
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Карточка 4 -->
-                    <Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Margin="0,0,15,15">
-                        <StackPanel>
-                            <Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
-                                <Image Source="/Assets/Images/dark_knight.jpg" 
-                                       Stretch="UniformToFill"
-                                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
-                            </Border>
-                            <TextBlock Text="Темный рыцарь"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,5"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"/>
-                            <StackPanel Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Margin="0,5,10,0">
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в избранное">
-                                    <Image Source="/Assets/Icons/favorites.png" Width="20" Height="20"/>
-                                </Button>
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в недавние">
-                                    <Image Source="/Assets/Icons/clock.png" Width="20" Height="20"/>
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-
-                    <!-- Карточка 5 -->
-                    <Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Margin="0,0,15,15">
-                        <StackPanel>
-                            <Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
-                                <Image Source="/Assets/Images/lorgs_of_the_ring.jpg" 
-                                       Stretch="UniformToFill"
-                                       RenderOptions.BitmapInterpolationMode="HighQuality"/>
-                            </Border>
-                            <TextBlock Text="Властелин колец"
-                                       FontSize="16"
-                                       FontWeight="SemiBold"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,5"
-                                       TextWrapping="Wrap"
-                                       TextAlignment="Center"/>
-                            <StackPanel Orientation="Horizontal" 
-                                        HorizontalAlignment="Right" 
-                                        Margin="0,5,10,0">
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в избранное">
-                                    <Image Source="/Assets/Icons/favorites.png" Width="20" Height="20"/>
-                                </Button>
-                                <Button Width="25" Height="25" 
-                                        Background="Transparent" 
-                                        BorderThickness="0"
-                                        ToolTip.Tip="Добавить в недавние">
-                                    <Image Source="/Assets/Icons/clock.png" Width="20" Height="20"/>
-                                </Button>
-                            </StackPanel>
-                        </StackPanel>
-                    </Border>
-                </WrapPanel>
-            </ScrollViewer>
-        </Grid>
-    </Grid>
+				<ItemsControl ItemsSource="{Binding Films}">
+					<ItemsControl.ItemsPanel>
+						<ItemsPanelTemplate>
+							<WrapPanel Orientation="Horizontal" Margin="5"/>
+						</ItemsPanelTemplate>
+					</ItemsControl.ItemsPanel>
+					<ItemsControl.ItemTemplate>
+						<DataTemplate x:DataType="models:Film">
+							<Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Margin="0,0,15,15">
+								<StackPanel>
+									<!-- Изображение фильма с закруглением -->
+									<Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
+										<Image Source="{Binding ImagePath}"
+											   Stretch="UniformToFill"
+											   RenderOptions.BitmapInterpolationMode="HighQuality"/>
+									</Border>
+									<TextBlock Text="{Binding Title}"
+											   FontSize="16"
+											   FontWeight="SemiBold"
+											   HorizontalAlignment="Center"
+											   Margin="0,0,0,5"
+											   TextWrapping="Wrap"
+											   TextAlignment="Center"/>
+									<!-- Кнопки с иконками -->
+									<StackPanel Orientation="Horizontal"
+												HorizontalAlignment="Right"
+												Margin="0,5,10,0">
+										<Button Command="{Binding $parent[ItemsControl].DataContext.ToggleFavoriteCommand}"
+												CommandParameter="{Binding}"
+												Width="25" Height="25"
+												Background="Transparent"
+												BorderThickness="0"
+												ToolTip.Tip="Добавить в избранное">
+											<Image Source="/Assets/Icons/favorites.png" Width="20" Height="20"/>
+										</Button>
+										<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}"
+												CommandParameter="{Binding}"
+												Width="25" Height="25"
+												Background="Transparent"
+												BorderThickness="0"
+												ToolTip.Tip="Добавить в недавние">
+											<Image Source="/Assets/Icons/clock.png" Width="20" Height="20"/>
+										</Button>
+									</StackPanel>
+								</StackPanel>
+							</Border>
+						</DataTemplate>
+					</ItemsControl.ItemTemplate>
+				</ItemsControl>
+			</ScrollViewer>
+		</Grid>
+	</Grid>
 </Window>

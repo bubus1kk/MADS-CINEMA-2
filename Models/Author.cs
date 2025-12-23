@@ -13,5 +13,5 @@ public class Author
     public List<string> Genres { get; set; } = new List<string>();
     public string Career { get; set; } = string.Empty;
 
-    public string ImagePath { get; set; } = "/Assets/Authors/placeholder.jpg";
+    public string ImagePath { get; set; } = "/Assets/placeholder.jpg";
 }

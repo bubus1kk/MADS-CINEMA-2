@@ -1,4 +1,5 @@
 using Avalonia.Controls;
+using CinemaProjectt.ViewModels;
 
 namespace CinemaProjectt.Views
 {
@@ -7,6 +8,7 @@ namespace CinemaProjectt.Views
         public MainWindow()
         {
             InitializeComponent();
+            DataContext = new MainWindowViewModel();
         }
     }
 }

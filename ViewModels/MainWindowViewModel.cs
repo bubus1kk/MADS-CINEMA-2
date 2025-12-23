@@ -243,12 +243,12 @@ namespace CinemaProjectt.ViewModels
                     Authors = Authors.FirstOrDefault() ?? new Author
                     {
                         Name = "Неизвестный автор",
-                        ImagePath = "/Assets/Authors/placeholder.jpg"
+                        ImagePath = "/Assets/placeholder.jpg"
                     },
                     Genre = "Драма",
                     IsFavorite = false,
                     LastViewed = null,
-                    ImagePath = "/Assets/Images/placeholder.jpg"
+                    ImagePath = "/Assets/placeholder.jpg"
                 };
 
                 // Добавляем фильм в репозиторий

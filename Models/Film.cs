@@ -14,7 +14,7 @@ public class Film
     public bool IsFavorite { get; set; }
     public DateTime? LastViewed { get; set; }
 
-    public string ImagePath { get; set; } = "/Assets/Images/placeholder.jpg";
+    public string ImagePath { get; set; } = "/Assets/placeholder.jpg";
 
     public void MarkAsViewed()
     {
