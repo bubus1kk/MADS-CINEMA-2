@@ -17,7 +17,7 @@ public class InMemoryFilmRepository : IFilmRepository
 
     private void SeedInitialData()
     {
-        // Создаем тестовых авторов
+        // Создаем тестовых авторов (режиссеров/актеров)
         var nolan = new Author
         {
             Name = "Кристофер Нолан",
@@ -38,101 +38,92 @@ public class InMemoryFilmRepository : IFilmRepository
             ImagePath = "/Assets/Authors/tarantino.jpg"
         };
 
-        var wachowski = new Author
+        var spielberg = new Author
         {
-            Name = "Лана и Лилли Вачовски",
-            Biography = "Американские кинематографистки, сестры-близнецы",
-            BirthDate = new DateTime(1965, 6, 21),
-            Genres = new List<string> { "Научная фантастика", "Боевик", "Экшен" },
-            Career = "Режиссеры, сценаристы, продюсеры",
-            ImagePath = "/Assets/Authors/placeholder.jpg"
+            Name = "Стивен Спилберг",
+            Biography = "Американский кинорежиссер, сценарист и продюсер",
+            BirthDate = new DateTime(1946, 12, 18),
+            Genres = new List<string> { "Приключения", "Фантастика", "Драма" },
+            Career = "Режиссер, сценарист, продюсер",
+            ImagePath = "/Assets/Authors/spielberg.jpg"
         };
 
-        var nolan2 = new Author
+        var cameron = new Author
         {
-            Name = "Кристофер Нолан",
-            Biography = "Британский кинорежиссер, сценарист и продюсер",
-            BirthDate = new DateTime(1970, 7, 30),
-            Genres = new List<string> { "Боевик", "Научная фантастика", "Триллер" },
+            Name = "Джеймс Кэмерон",
+            Biography = "Канадско-американский кинорежиссер, сценарист и продюсер",
+            BirthDate = new DateTime(1954, 8, 16),
+            Genres = new List<string> { "Фантастика", "Экшен", "Приключения" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "/Assets/Authors/nolan.jpg"
-        };
-
-        var jackson = new Author
-        {
-            Name = "Питер Джексон",
-            Biography = "Новозеландский кинорежиссер, сценарист и продюсер",
-            BirthDate = new DateTime(1961, 10, 31),
-            Genres = new List<string> { "Фэнтези", "Приключения", "Драма" },
-            Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "/Assets/Authors/placeholder.jpg"
+            ImagePath = "/Assets/Authors/kameron.jpg"
         };
 
         // Добавляем фильмы в репозиторий
         _films = new List<Film>
-            {
-                new Film
-                {
-                    Id = _nextId++,
-                    Title = "Начало",
-                    ReleaseDate = new DateTime(2010, 7, 16),
-                    Description = "Профессиональные воры, ворующие секреты из подсознания людей, получают опасное задание.",
-                    Authors = nolan,
-                    Genre = "Научная фантастика, Боевик, Триллер",
-                    IsFavorite = false,
-                    LastViewed = null,
-                    ImagePath = "/Assets/Images/nachalo.jpg"
-                },
-                new Film
-                {
-                    Id = _nextId++,
-                    Title = "Интерстеллар",
-                    ReleaseDate = new DateTime(2014, 11, 5),
-                    Description = "Космическая эпопея о путешествии через черную дыру в поисках нового дома для человечества.",
-                    Authors = nolan2,
-                    Genre = "Научная фантастика, Драма, Приключения",
-                    IsFavorite = false,
-                    LastViewed = null,
-                    ImagePath = "/Assets/Images/interstellar.jpg"
-                },
-                new Film
-                {
-                    Id = _nextId++,
-                    Title = "Матрица",
-                    ReleaseDate = new DateTime(1999, 3, 31),
-                    Description = "Будущее, где реальность - иллюзия, созданная машинами для порабощения человечества.",
-                    Authors = wachowski,
-                    Genre = "Научная фантастика, Боевик, Фэнтези",
-                    IsFavorite = false,
-                    LastViewed = null,
-                    ImagePath = "/Assets/Images/matrix.jpg"
-                },
-                new Film
-                {
-                    Id = _nextId++,
-                    Title = "Темный рыцарь",
-                    ReleaseDate = new DateTime(2008, 7, 18),
-                    Description = "Бэтмен против Джокера, гениального преступника, который сеет хаос и панику в Готэме.",
-                    Authors = nolan,
-                    Genre = "Боевик, Триллер, Драма",
-                    IsFavorite = false,
-                    LastViewed = null,
-                    ImagePath = "/Assets/Images/dark_knight.jpg"
-                },
-                new Film
-                {
-                    Id = _nextId++,
-                    Title = "Властелин колец: Братство Кольца",
-                    ReleaseDate = new DateTime(2001, 12, 19),
-                    Description = "Эпическая сага о кольце власти и путешествии Фродо Бэггинса к Роковой горе.",
-                    Authors = jackson,
-                    Genre = "Фэнтези, Приключения, Драма",
-                    IsFavorite = false,
-                    LastViewed = null,
-                    ImagePath = "/Assets/Images/lorgs_of_the_ring.jpg"
-                }
-            };
-    }
+    {
+        new Film
+        {
+            Id = _nextId++,
+            Title = "Начало",
+            ReleaseDate = new DateTime(2010, 7, 16),
+            Description = "Профессиональные воры, ворующие секреты из подсознания людей, получают опасное задание.",
+            Authors = nolan,
+            Genre = "Научная фантастика, Боевик, Триллер",
+            IsFavorite = false,
+            LastViewed = null,
+            ImagePath = "/Assets/Images/nachalo.jpg"
+        },
+        new Film
+        {
+            Id = _nextId++,
+            Title = "Интерстеллар",
+            ReleaseDate = new DateTime(2014, 11, 5),
+            Description = "Космическая эпопея о путешествии через черную дыру в поисках нового дома для человечества.",
+            Authors = nolan,
+            Genre = "Научная фантастика, Драма, Приключения",
+            IsFavorite = false,
+            LastViewed = null,
+            ImagePath = "/Assets/Images/interstellar.jpg"
+        },
+        new Film
+        {
+            Id = _nextId++,
+            Title = "Темный рыцарь",
+            ReleaseDate = new DateTime(2008, 7, 18),
+            Description = "Бэтмен против Джокера, гениального преступника, который сеет хаос и панику в Готэме.",
+            Authors = nolan,
+            Genre = "Боевик, Триллер, Драма",
+            IsFavorite = false,
+            LastViewed = null,
+            ImagePath = "/Assets/Images/dark_knight.jpg"
+        },
+        new Film
+        {
+            Id = _nextId++,
+            Title = "Аватар",
+            ReleaseDate = new DateTime(2009, 12, 18),
+            Description = "История о человеке, который отправляется на далекую планету Пандору.",
+            Authors = cameron,
+            Genre = "Научная фантастика, Приключения, Экшен",
+            IsFavorite = false,
+            LastViewed = null,
+            ImagePath = "/Assets/Images/avatar.jpg"
+        },
+        new Film
+        {
+            Id = _nextId++,
+            Title = "Индиана Джонс и Королевство хрустального черепа",
+            ReleaseDate = new DateTime(2008, 5, 22),
+            Description = "Приключения археолога Индианы Джонса в поисках таинственного артефакта.",
+            Authors = spielberg,
+            Genre = "Приключения, Фантастика, Экшен",
+            IsFavorite = false,
+            LastViewed = null,
+            ImagePath = "/Assets/Images/indiana.jpg"
+        }
+    };
+
+   }
 
     public List<Film> GetAllFilms()
     {
@@ -166,7 +157,6 @@ public class InMemoryFilmRepository : IFilmRepository
             existingFilm.ImagePath = film.ImagePath;
         }
     }
-
     public void DeleteFilm(int id)
     {
         var film = GetFilmById(id);
