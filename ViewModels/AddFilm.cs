@@ -9,6 +9,9 @@ public partial class AddFilmViewModel : ObservableObject
 {
     private Film? _original;
 
+    //добавил мшк
+    public event Action? OnRequestClose;
+
     [ObservableProperty] private string title = string.Empty;
     [ObservableProperty] private string description = string.Empty;
 
@@ -60,6 +63,9 @@ public partial class AddFilmViewModel : ObservableObject
 
         // Author пока некуда сохранять (в Film нет поля)
         Clear();
+
+        //добавил мшк
+        OnRequestClose?.Invoke();
     }
 
     private bool CanSave() => !string.IsNullOrWhiteSpace(Title);

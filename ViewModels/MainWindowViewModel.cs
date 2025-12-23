@@ -15,12 +15,16 @@ namespace CinemaProjectt.ViewModels
         // Зависимости
         private readonly IFilmRepository _filmRepository;
 
-        // Наблюдаемые свойства
+        // Навигация
         [ObservableProperty]
-        private ObservableCollection<Film> _films = new();
+        private ObservableObject? _currentPage;
 
         [ObservableProperty]
-        private DateTime? _selectedDate;
+        private bool _isDashboardVisible = true;
+
+        // Данные для отображения (синхронизировано с вашим XAML)
+        [ObservableProperty]
+        private ObservableCollection<Film> _filteredFilms = new();
 
         [ObservableProperty]
         private ObservableCollection<Author> _authors = new();
@@ -29,241 +33,149 @@ namespace CinemaProjectt.ViewModels
         private Author? _selectedAuthor;
 
         [ObservableProperty]
-        private string _searchQuery = string.Empty;
+        private string _searchText = string.Empty;
 
-        // Конструктор с внедрением репозитория (для использования в коде)
+        // Конструкторы
         public MainWindowViewModel(IFilmRepository filmRepository)
         {
             _filmRepository = filmRepository;
             Initialize();
         }
 
-        // Конструктор по умолчанию (для XAML)
         public MainWindowViewModel() : this(new InMemoryFilmRepository())
         {
         }
 
-        // Инициализация данных
         private void Initialize()
         {
-            LoadInitialData();
-        }
-
-        // Загрузка начальных данных
-        private void LoadInitialData()
-        {
-            LoadAllFilms();
             LoadAllAuthors();
+            LoadAllFilms();
         }
 
-        // Загрузка всех фильмов из репозитория
+        // Загрузка данных
         private void LoadAllFilms()
         {
             var allFilms = _filmRepository.GetAllFilms();
             UpdateFilmsOnScreen(allFilms);
         }
 
-        // Загрузка всех авторов из репозитория
         private void LoadAllAuthors()
         {
-            var allFilms = _filmRepository.GetAllFilms();
-
-            var allAuthors = allFilms
-                .Select(f => f.Authors)
-                .Where(a => a != null)
-                .DistinctBy(a => a.Name)
-                .ToList();
-
-            Dispatcher.UIThread.Post(() =>
+            var allAuthors = _filmRepository.GetAllAuthors();
+            Authors.Clear();
+            foreach (var author in allAuthors)
             {
-                Authors.Clear();
-                foreach (var author in allAuthors)
-                {
-                    Authors.Add(author);
-                }
-            });
+                Authors.Add(author);
+            }
         }
 
-        // Применение фильтра по дате
-        partial void OnSelectedDateChanged(DateTime? value)
+        // --- ЛОГИКА ФИЛЬТРАЦИИ ---
+
+        // Вызывается автоматически при изменении текста поиска
+        partial void OnSearchTextChanged(string value)
         {
-            ApplyDateFilter();
+            ApplyFilters();
         }
 
-        // Применение фильтра по автору
+        // Вызывается автоматически при выборе автора в ComboBox
         partial void OnSelectedAuthorChanged(Author? value)
         {
-            ApplyAuthorFilter();
+            ApplyFilters();
         }
 
-        // Автоматический поиск при изменении запроса
-        partial void OnSearchQueryChanged(string value)
+        private void ApplyFilters()
         {
-            if (string.IsNullOrWhiteSpace(value))
+            var allFilms = _filmRepository.GetAllFilms();
+            var filtered = allFilms.AsEnumerable();
+
+            // Фильтр по тексту
+            if (!string.IsNullOrWhiteSpace(SearchText))
             {
-                LoadAllFilms();
+                var query = SearchText.ToLower().Trim();
+                filtered = filtered.Where(f => f.Title.ToLower().Contains(query) ||
+                                             f.Genre.ToLower().Contains(query));
             }
-            else
+
+            // Фильтр по автору
+            if (SelectedAuthor != null)
             {
-                Dispatcher.UIThread.InvokeAsync(() =>
-                {
-                    SearchFilmsInternal();
-                }, DispatcherPriority.Background);
+                filtered = filtered.Where(f => f.Authors != null &&
+                                             f.Authors.Name == SelectedAuthor.Name);
             }
+
+            UpdateFilmsOnScreen(filtered.ToList());
         }
 
-        // Применение фильтра по дате
-        private void ApplyDateFilter()
-        {
-            if (SelectedDate == null)
-            {
-                LoadAllFilms();
-                return;
-            }
-
-            var filteredFilms = _filmRepository.GetAllFilms()
-                .Where(film => film.ReleaseDate.Date == SelectedDate.Value.Date)
-                .ToList();
-
-            UpdateFilmsOnScreen(filteredFilms);
-        }
-
-        // Применение фильтра по автору
-        private void ApplyAuthorFilter()
-        {
-            if (SelectedAuthor == null)
-            {
-                LoadAllFilms();
-                return;
-            }
-
-            var filteredFilms = _filmRepository.GetAllFilms()
-                .Where(film => film.Authors != null &&
-                              film.Authors.Name == SelectedAuthor.Name)
-                .ToList();
-
-            UpdateFilmsOnScreen(filteredFilms);
-        }
-
-        // Внутренний метод поиска
-        private void SearchFilmsInternal()
-        {
-            if (string.IsNullOrWhiteSpace(SearchQuery))
-            {
-                LoadAllFilms();
-                return;
-            }
-
-            var searchQuery = SearchQuery.ToLower().Trim();
-
-            var filteredFilms = _filmRepository.GetAllFilms()
-                .Where(film =>
-                    film.Title.ToLower().Contains(searchQuery) ||
-                    film.Description.ToLower().Contains(searchQuery) ||
-                    (film.Authors?.Name.ToLower().Contains(searchQuery) ?? false) ||
-                    film.Genre.ToLower().Contains(searchQuery))
-                .ToList();
-
-            UpdateFilmsOnScreen(filteredFilms);
-        }
-
-        // Обновление списка фильмов на экране
         private void UpdateFilmsOnScreen(List<Film> filmsToDisplay)
         {
+            // Используем Dispatcher для безопасного обновления UI из любого потока
             Dispatcher.UIThread.Post(() =>
             {
-                Films.Clear();
+                FilteredFilms.Clear();
                 foreach (var film in filmsToDisplay)
                 {
-                    Films.Add(film);
+                    FilteredFilms.Add(film);
                 }
             });
         }
 
-        // Команды
+        // --- КОМАНДЫ НАВИГАЦИИ ---
+
         [RelayCommand]
-        private void NavigateToFavorites()
+        private void NavigateToDashboard()
         {
-            Console.WriteLine("Переход в раздел 'Избранное'");
+            CurrentPage = null;
+            IsDashboardVisible = true;
         }
 
         [RelayCommand]
-        private void NavigateToRecent()
+        private void NavigateToAddFilm()
         {
-            Console.WriteLine("Переход в раздел 'Недавние'");
+            var vm = new AddFilmViewModel();
+
+            vm.OnRequestClose += () =>
+            {
+                CurrentPage = null;
+                IsDashboardVisible = true;
+                LoadAllFilms(); // Обновляем список после добавления
+            };
+
+            CurrentPage = vm;
+            IsDashboardVisible = false;
         }
+
+        [RelayCommand]
+        private void NavigateToAddActor()
+        {
+            var vm = new AddActorViewModel();
+
+            vm.OnRequestClose += () =>
+            {
+                CurrentPage = null;
+                IsDashboardVisible = true;
+                LoadAllAuthors(); // Обновляем список авторов
+            };
+
+            CurrentPage = vm;
+            IsDashboardVisible = false; // Теперь дашборд скроется корректно
+        }
+
+        // --- КОМАНДЫ ДЕЙСТВИЙ ---
 
         [RelayCommand]
         private void MarkAsViewed(Film film)
         {
             if (film == null) return;
-
             film.LastViewed = DateTime.Now;
             _filmRepository.UpdateFilm(film);
-            Console.WriteLine($"Фильм '{film.Title}' добавлен в недавние");
         }
 
         [RelayCommand]
         private void ToggleFavorite(Film film)
         {
             if (film == null) return;
-
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
-
-            string action = film.IsFavorite ? "добавлен в избранное" : "удален из избранного";
-            Console.WriteLine($"Фильм '{film.Title}' {action}");
-        }
-
-        [RelayCommand]
-        private void SearchFilms()
-        {
-            SearchFilmsInternal();
-        }
-
-        [RelayCommand]
-        private void AddNewFilm()
-        {
-            try
-            {
-                Console.WriteLine("Инициализация создания нового фильма");
-
-                // В реальном приложении здесь будет:
-                // 1. Создание новой пустой модели Film
-                // 2. Открытие диалогового окна редактирования
-                // 3. Ожидание ввода данных пользователем
-
-                // Для демонстрации создадим тестовый фильм
-                var newFilm = new Film
-                {
-                    Id = _filmRepository.GetAllFilms().Max(f => f.Id) + 1,
-                    Title = $"Новый фильм {DateTime.Now:HHmmss}",
-                    ReleaseDate = DateTime.Now,
-                    Description = "Описание нового фильма",
-                    Authors = Authors.FirstOrDefault() ?? new Author
-                    {
-                        Name = "Неизвестный автор",
-                        ImagePath = "/Assets/placeholder.jpg"
-                    },
-                    Genre = "Драма",
-                    IsFavorite = false,
-                    LastViewed = null,
-                    ImagePath = "/Assets/placeholder.jpg"
-                };
-
-                // Добавляем фильм в репозиторий
-                _filmRepository.AddFilm(newFilm);
-
-                // Обновляем отображение
-                LoadAllFilms();
-
-                Console.WriteLine($"Создан и добавлен новый фильм: '{newFilm.Title}'");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Ошибка при создании фильма: {ex.Message}");
-                // В реальном приложении здесь должна быть валидация и обработка ошибок
-            }
         }
     }
 }

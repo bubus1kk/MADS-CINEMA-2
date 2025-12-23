@@ -24,5 +24,11 @@ build_property.EnableCodeStyleSeverity =
 [C:/Users/misha/Documents/GitHub/MADS-CINEMA-2/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/misha/Documents/GitHub/MADS-CINEMA-2/Views/AddActorView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/misha/Documents/GitHub/MADS-CINEMA-2/Views/AddFilmView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/misha/Documents/GitHub/MADS-CINEMA-2/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

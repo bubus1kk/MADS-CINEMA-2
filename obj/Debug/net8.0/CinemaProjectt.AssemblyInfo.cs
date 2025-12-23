@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CinemaProjectt")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ae9cdbe9ae5901ec9f99ae3c303600065c0ae8fb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+da2a0ee716afb9b8aae112e82460bd06d9db9910")]
 [assembly: System.Reflection.AssemblyProductAttribute("CinemaProjectt")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CinemaProjectt")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

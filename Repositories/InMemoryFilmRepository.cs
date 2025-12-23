@@ -8,6 +8,7 @@ namespace CinemaProjectt.Repositories;
 public class InMemoryFilmRepository : IFilmRepository
 {
     private List<Film> _films = new();
+    private List<Author> _authors = new(); // Вынесем авторов в список уровня класса
     private int _nextId = 1;
 
     public InMemoryFilmRepository()
@@ -17,7 +18,7 @@ public class InMemoryFilmRepository : IFilmRepository
 
     private void SeedInitialData()
     {
-        // Создаем тестовых авторов (режиссеров/актеров)
+        // 1. Создаем авторов с правильными путями (avares://CinemaProjectt...)
         var nolan = new Author
         {
             Name = "Кристофер Нолан",
@@ -25,9 +26,8 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1970, 7, 30),
             Genres = new List<string> { "Боевик", "Научная фантастика", "Триллер" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "/Assets/Authors/nolan.jpg"
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/nolan.jpg" // Исправлен путь
         };
-
         var tarantino = new Author
         {
             Name = "Квентин Тарантино",
@@ -35,9 +35,8 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1963, 3, 27),
             Genres = new List<string> { "Криминал", "Драма", "Триллер" },
             Career = "Режиссер, сценарист, актер",
-            ImagePath = "/Assets/Authors/tarantino.jpg"
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/tarantino.jpg" // Исправлен путь
         };
-
         var spielberg = new Author
         {
             Name = "Стивен Спилберг",
@@ -45,9 +44,8 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1946, 12, 18),
             Genres = new List<string> { "Приключения", "Фантастика", "Драма" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "/Assets/Authors/spielberg.jpg"
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/spielberg.jpg" // Исправлен путь
         };
-
         var cameron = new Author
         {
             Name = "Джеймс Кэмерон",
@@ -55,79 +53,87 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1954, 8, 16),
             Genres = new List<string> { "Фантастика", "Экшен", "Приключения" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "/Assets/Authors/kameron.jpg"
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/kameron.jpg" // Исправлен путь
         };
 
-        // Добавляем фильмы в репозиторий
-        _films = new List<Film>
-    {
-        new Film
-        {
-            Id = _nextId++,
-            Title = "Начало",
-            ReleaseDate = new DateTime(2010, 7, 16),
-            Description = "Профессиональные воры, ворующие секреты из подсознания людей, получают опасное задание.",
-            Authors = nolan,
-            Genre = "Научная фантастика, Боевик, Триллер",
-            IsFavorite = false,
-            LastViewed = null,
-            ImagePath = "/Assets/Images/nachalo.jpg"
-        },
-        new Film
-        {
-            Id = _nextId++,
-            Title = "Интерстеллар",
-            ReleaseDate = new DateTime(2014, 11, 5),
-            Description = "Космическая эпопея о путешествии через черную дыру в поисках нового дома для человечества.",
-            Authors = nolan,
-            Genre = "Научная фантастика, Драма, Приключения",
-            IsFavorite = false,
-            LastViewed = null,
-            ImagePath = "/Assets/Images/interstellar.jpg"
-        },
-        new Film
-        {
-            Id = _nextId++,
-            Title = "Темный рыцарь",
-            ReleaseDate = new DateTime(2008, 7, 18),
-            Description = "Бэтмен против Джокера, гениального преступника, который сеет хаос и панику в Готэме.",
-            Authors = nolan,
-            Genre = "Боевик, Триллер, Драма",
-            IsFavorite = false,
-            LastViewed = null,
-            ImagePath = "/Assets/Images/dark_knight.jpg"
-        },
-        new Film
-        {
-            Id = _nextId++,
-            Title = "Аватар",
-            ReleaseDate = new DateTime(2009, 12, 18),
-            Description = "История о человеке, который отправляется на далекую планету Пандору.",
-            Authors = cameron,
-            Genre = "Научная фантастика, Приключения, Экшен",
-            IsFavorite = false,
-            LastViewed = null,
-            ImagePath = "/Assets/Images/avatar.jpg"
-        },
-        new Film
-        {
-            Id = _nextId++,
-            Title = "Индиана Джонс и Королевство хрустального черепа",
-            ReleaseDate = new DateTime(2008, 5, 22),
-            Description = "Приключения археолога Индианы Джонса в поисках таинственного артефакта.",
-            Authors = spielberg,
-            Genre = "Приключения, Фантастика, Экшен",
-            IsFavorite = false,
-            LastViewed = null,
-            ImagePath = "/Assets/Images/indiana.jpg"
-        }
-    };
+        // Сохраняем их в общий список, чтобы метод GetAllAuthors мог их вернуть
+        _authors = new List<Author> { nolan, tarantino, spielberg, cameron };
 
-   }
+        // 2. Добавляем фильмы с правильными путями
+        _films = new List<Film>
+        {
+            new Film
+            {
+                Id = _nextId++,
+                Title = "Начало",
+                ReleaseDate = new DateTime(2010, 7, 16),
+                Description = "Профессиональные воры, ворующие секреты из подсознания людей.",
+                Authors = nolan,
+                Genre = "Научная фантастика, Боевик, Триллер",
+                IsFavorite = false,
+                LastViewed = null,
+                ImagePath = "avares://CinemaProjectt/Assets/Images/nachalo.jpg" // Исправлен путь
+            },
+            new Film
+            {
+                Id = _nextId++,
+                Title = "Интерстеллар",
+                ReleaseDate = new DateTime(2014, 11, 5),
+                Description = "Космическая эпопея о путешествии через черную дыру.",
+                Authors = nolan,
+                Genre = "Научная фантастика, Драма, Приключения",
+                IsFavorite = false,
+                LastViewed = null,
+                ImagePath = "avares://CinemaProjectt/Assets/Images/interstellar.jpg" // Исправлен путь
+            },
+            new Film
+            {
+                Id = _nextId++,
+                Title = "Темный рыцарь",
+                ReleaseDate = new DateTime(2008, 7, 18),
+                Description = "Бэтмен против Джокера в Готэме.",
+                Authors = nolan,
+                Genre = "Боевик, Триллер, Драма",
+                IsFavorite = false,
+                LastViewed = null,
+                ImagePath = "avares://CinemaProjectt/Assets/Images/dark_knight.jpg" // Исправлен путь
+            },
+            new Film
+            {
+                Id = _nextId++,
+                Title = "Аватар",
+                ReleaseDate = new DateTime(2009, 12, 18),
+                Description = "История о человеке на планете Пандора.",
+                Authors = cameron,
+                Genre = "Научная фантастика, Приключения, Экшен",
+                IsFavorite = false,
+                LastViewed = null,
+                ImagePath = "avares://CinemaProjectt/Assets/Images/avatar.jpg" // Исправлен путь
+            },
+            new Film
+            {
+                Id = _nextId++,
+                Title = "Индиана Джонс и Королевство хрустального черепа",
+                ReleaseDate = new DateTime(2008, 5, 22),
+                Description = "Приключения археолога Индианы Джонса.",
+                Authors = spielberg,
+                Genre = "Приключения, Фантастика, Экшен",
+                IsFavorite = false,
+                LastViewed = null,
+                ImagePath = "avares://CinemaProjectt/Assets/Images/indiana.jpg" // Исправлен путь
+            }
+        };
+    }
 
     public List<Film> GetAllFilms()
     {
-        return _films.ToList(); // Возвращаем копию для предотвращения прямого изменения внутренней коллекции
+        return _films.ToList();
+    }
+
+    // Реализация нового метода
+    public List<Author> GetAllAuthors()
+    {
+        return _authors.ToList();
     }
 
     public Film? GetFilmById(int id)
@@ -146,7 +152,6 @@ public class InMemoryFilmRepository : IFilmRepository
         var existingFilm = GetFilmById(film.Id);
         if (existingFilm != null)
         {
-            // Обновляем все свойства
             existingFilm.Title = film.Title;
             existingFilm.ReleaseDate = film.ReleaseDate;
             existingFilm.Description = film.Description;

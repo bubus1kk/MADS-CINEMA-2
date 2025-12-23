@@ -12,4 +12,6 @@ public interface IFilmRepository
     void UpdateFilm(Film film);
     void DeleteFilm(int id);
     List<Film> GetFilmsByDate(DateTime date);
+
+    List<Author> GetAllAuthors();
 }

@@ -10,6 +10,9 @@ namespace CinemaProjectt.ViewModels;
 public partial class AddActorViewModel : ObservableObject
 {
     private Author? _original;
+    
+    //добавил мшк
+    public event Action? OnRequestClose;
 
     [ObservableProperty] private string name = string.Empty;
     [ObservableProperty] private string biography = string.Empty;
@@ -60,6 +63,9 @@ public partial class AddActorViewModel : ObservableObject
         _original.Genres = genres;
 
         Clear();
+
+        //добавил мшк
+        OnRequestClose?.Invoke();
     }
 
     private bool CanSave() => !string.IsNullOrWhiteSpace(Name);
@@ -74,6 +80,9 @@ public partial class AddActorViewModel : ObservableObject
         Career = string.Empty;
         BirthDate = null;
         GenresText = string.Empty;
+
+        //добавил мшк
+        OnRequestClose?.Invoke();
     }
 
     partial void OnNameChanged(string value) => SaveCommand.NotifyCanExecuteChanged();
