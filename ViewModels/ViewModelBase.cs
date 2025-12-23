@@ -2,7 +2,12 @@
 
 namespace CinemaProjectt.ViewModels
 {
-    public abstract class ViewModelBase : ObservableObject
+    public partial class ViewModelBase : ObservableObject
     {
+        public ViewModelBase()
+        { 
+       
+        }
+
     }
 }
