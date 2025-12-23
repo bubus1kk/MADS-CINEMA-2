@@ -70,8 +70,15 @@ public partial class AddFilmViewModel : ObservableObject
 
     private bool CanSave() => !string.IsNullOrWhiteSpace(Title);
 
+
+    //изменено мшк
     [RelayCommand]
-    private void Back() => Clear();
+    private void Back()
+    {
+        Clear();
+        OnRequestClose?.Invoke();
+    }
+    //изменено мшк
 
     private void Clear()
     {

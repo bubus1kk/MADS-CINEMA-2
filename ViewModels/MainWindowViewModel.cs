@@ -12,17 +12,14 @@ namespace CinemaProjectt.ViewModels
 {
     public partial class MainWindowViewModel : ObservableObject
     {
-        // Зависимости
         private readonly IFilmRepository _filmRepository;
 
-        // Навигация
         [ObservableProperty]
         private ObservableObject? _currentPage;
 
         [ObservableProperty]
         private bool _isDashboardVisible = true;
 
-        // Данные для отображения (синхронизировано с вашим XAML)
         [ObservableProperty]
         private ObservableCollection<Film> _filteredFilms = new();
 
@@ -35,16 +32,29 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty]
         private string _searchText = string.Empty;
 
-        // Конструкторы
+        // ПРАВКА ДАТЫ: Используем DateTimeOffset для связи с календарем, 
+        // но храним как DateTime для поиска.
+        private DateTimeOffset? _selectedDateOffset;
+        public DateTimeOffset? SelectedDate
+        {
+            get => _selectedDateOffset;
+            set
+            {
+                if (SetProperty(ref _selectedDateOffset, value))
+                {
+                    // Обновляем фильтр сразу при выборе, если нужно, 
+                    // или просто сохраняем значение
+                }
+            }
+        }
+
         public MainWindowViewModel(IFilmRepository filmRepository)
         {
             _filmRepository = filmRepository;
             Initialize();
         }
 
-        public MainWindowViewModel() : this(new InMemoryFilmRepository())
-        {
-        }
+        public MainWindowViewModel() : this(new InMemoryFilmRepository()) { }
 
         private void Initialize()
         {
@@ -52,7 +62,6 @@ namespace CinemaProjectt.ViewModels
             LoadAllFilms();
         }
 
-        // Загрузка данных
         private void LoadAllFilms()
         {
             var allFilms = _filmRepository.GetAllFilms();
@@ -63,22 +72,18 @@ namespace CinemaProjectt.ViewModels
         {
             var allAuthors = _filmRepository.GetAllAuthors();
             Authors.Clear();
+
+            // Добавляем пустой элемент для сброса
+            Authors.Add(new Author { Name = "Все авторы", ImagePath = "" });
+
             foreach (var author in allAuthors)
             {
                 Authors.Add(author);
             }
         }
 
-        // --- ЛОГИКА ФИЛЬТРАЦИИ ---
-
-        // Вызывается автоматически при изменении текста поиска
-        partial void OnSearchTextChanged(string value)
-        {
-            ApplyFilters();
-        }
-
-        // Вызывается автоматически при выборе автора в ComboBox
-        partial void OnSelectedAuthorChanged(Author? value)
+        [RelayCommand]
+        private void SearchFilms()
         {
             ApplyFilters();
         }
@@ -88,19 +93,22 @@ namespace CinemaProjectt.ViewModels
             var allFilms = _filmRepository.GetAllFilms();
             var filtered = allFilms.AsEnumerable();
 
-            // Фильтр по тексту
             if (!string.IsNullOrWhiteSpace(SearchText))
             {
                 var query = SearchText.ToLower().Trim();
-                filtered = filtered.Where(f => f.Title.ToLower().Contains(query) ||
-                                             f.Genre.ToLower().Contains(query));
+                filtered = filtered.Where(f => f.Title.ToLower().Contains(query));
             }
 
-            // Фильтр по автору
-            if (SelectedAuthor != null)
+            if (SelectedAuthor != null && SelectedAuthor.Name != "Все авторы")
             {
-                filtered = filtered.Where(f => f.Authors != null &&
-                                             f.Authors.Name == SelectedAuthor.Name);
+                filtered = filtered.Where(f => f.Authors != null && f.Authors.Name == SelectedAuthor.Name);
+            }
+
+            // ПРАВКА ФИЛЬТРА: Явное сравнение дат
+            if (SelectedDate.HasValue)
+            {
+                var searchDate = SelectedDate.Value.DateTime.Date;
+                filtered = filtered.Where(f => f.ReleaseDate.Date == searchDate);
             }
 
             UpdateFilmsOnScreen(filtered.ToList());
@@ -108,7 +116,6 @@ namespace CinemaProjectt.ViewModels
 
         private void UpdateFilmsOnScreen(List<Film> filmsToDisplay)
         {
-            // Используем Dispatcher для безопасного обновления UI из любого потока
             Dispatcher.UIThread.Post(() =>
             {
                 FilteredFilms.Clear();
@@ -119,10 +126,8 @@ namespace CinemaProjectt.ViewModels
             });
         }
 
-        // --- КОМАНДЫ НАВИГАЦИИ ---
-
         [RelayCommand]
-        private void NavigateToDashboard()
+        public void NavigateToDashboard()
         {
             CurrentPage = null;
             IsDashboardVisible = true;
@@ -132,14 +137,7 @@ namespace CinemaProjectt.ViewModels
         private void NavigateToAddFilm()
         {
             var vm = new AddFilmViewModel();
-
-            vm.OnRequestClose += () =>
-            {
-                CurrentPage = null;
-                IsDashboardVisible = true;
-                LoadAllFilms(); // Обновляем список после добавления
-            };
-
+            vm.OnRequestClose += NavigateToDashboard;
             CurrentPage = vm;
             IsDashboardVisible = false;
         }
@@ -148,27 +146,13 @@ namespace CinemaProjectt.ViewModels
         private void NavigateToAddActor()
         {
             var vm = new AddActorViewModel();
-
-            vm.OnRequestClose += () =>
-            {
-                CurrentPage = null;
-                IsDashboardVisible = true;
-                LoadAllAuthors(); // Обновляем список авторов
-            };
-
+            vm.OnRequestClose += NavigateToDashboard;
             CurrentPage = vm;
-            IsDashboardVisible = false; // Теперь дашборд скроется корректно
+            IsDashboardVisible = false;
         }
-
-        // --- КОМАНДЫ ДЕЙСТВИЙ ---
 
         [RelayCommand]
-        private void MarkAsViewed(Film film)
-        {
-            if (film == null) return;
-            film.LastViewed = DateTime.Now;
-            _filmRepository.UpdateFilm(film);
-        }
+        private void MarkAsViewed(Film film) => _filmRepository.UpdateFilm(film);
 
         [RelayCommand]
         private void ToggleFavorite(Film film)
