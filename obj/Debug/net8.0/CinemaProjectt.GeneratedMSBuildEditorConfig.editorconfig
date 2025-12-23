@@ -26,5 +26,11 @@ build_property.EnableCodeStyleSeverity =
 [C:/Users/TitanPC/OneDrive/Рабочий стол/Sinema/MADS-CINEMA-2/App.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
+[C:/Users/TitanPC/OneDrive/Рабочий стол/Sinema/MADS-CINEMA-2/Views/FavoritesView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
 [C:/Users/TitanPC/OneDrive/Рабочий стол/Sinema/MADS-CINEMA-2/Views/MainWindow.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[C:/Users/TitanPC/OneDrive/Рабочий стол/Sinema/MADS-CINEMA-2/Views/RecentView.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml

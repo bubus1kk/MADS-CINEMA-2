@@ -1,0 +1,109 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CinemaProjectt.Views.FavoritesView"
+             Background="#800020">
+
+    <Grid>
+        <!-- Заголовок -->
+        <TextBlock Text="Избранное"
+                   FontSize="24"
+                   Foreground="White"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Margin="0,24,0,0" />
+
+        <!-- Поиск: TextBox + круглая кнопка -->
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,64,0,0">
+            <TextBox Watermark="Фильмы, сериалы"
+                     Width="300"
+                     Height="40"
+                     CornerRadius="20"
+                     Margin="0,0,10,0"
+                     FontSize="14"
+                     Padding="12,8"
+                     Background="White"
+                     BorderBrush="#9370DB"
+                     BorderThickness="2" />
+
+            
+            <Button Width="42"
+                    Height="42"
+                    CornerRadius="21"
+                    Background="White"
+                    BorderBrush="#9370DB"
+                    BorderThickness="2"
+                    IsEnabled="False"
+                    Padding="0">
+                <TextBlock Text="🔍"
+                           FontSize="16"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="#666" />
+            </Button>
+        </StackPanel>
+
+        
+        <Button Content="←"
+                Background="#339933"
+                BorderBrush="#2D7A2D"
+                Foreground="White"
+                IsEnabled="False"
+                Width="44"
+                Height="44"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="12,12,0,0"
+                FontSize="22"
+                FontWeight="Bold"
+                VerticalContentAlignment="Center"
+                HorizontalContentAlignment="Center"
+                Padding="0"
+                CornerRadius="6" />
+
+        
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="0,130,0,20">
+            <StackPanel HorizontalAlignment="Center">
+                <WrapPanel Orientation="Horizontal"
+                           Margin="16"
+                           HorizontalAlignment="Center">
+                    
+                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
+                        <StackPanel>
+                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
+                            <TextBlock Text="Фильм 1" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
+                        </StackPanel>
+                    </Border>
+
+                    
+                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
+                        <StackPanel>
+                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
+                            <TextBlock Text="Фильм 2" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
+                        </StackPanel>
+                    </Border>
+
+                    
+                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
+                        <StackPanel>
+                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
+                            <TextBlock Text="Фильм 3" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
+                        </StackPanel>
+                    </Border>
+
+                   
+                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
+                        <StackPanel>
+                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
+                            <TextBlock Text="Фильм 4" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
+                        </StackPanel>
+                    </Border>
+                </WrapPanel>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
