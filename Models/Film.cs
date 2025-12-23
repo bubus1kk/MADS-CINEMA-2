@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace CinemaProject.Models;
+namespace CinemaProjectt.Models;
 
 public class Film
 {
@@ -9,11 +9,12 @@ public class Film
     public DateTime ReleaseDate { get; set; } = DateTime.Now;
     public string Description { get; set; } = string.Empty;
 
-    //расскоментим, когда добавим соответствующие модели
-    //public List<Actor> Actors { get; set; } = new();
+    public Author? Authors;
     public string Genre { get; set; } = string.Empty;
     public bool IsFavorite { get; set; }
     public DateTime? LastViewed { get; set; }
+
+    public string ImagePath { get; set; } = "/Assets/placeholder.jpg";
 
     public void MarkAsViewed()
     {
