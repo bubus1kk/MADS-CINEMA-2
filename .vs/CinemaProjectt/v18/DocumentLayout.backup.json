@@ -3,28 +3,24 @@
   "WorkspaceRootPath": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\views\\recentview.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\recentview.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\views\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\mainwindow.axaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\views\\recentview.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
       "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\recentview.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\viewmodels\\recentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:viewmodels\\recentviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\models\\film.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:models\\film.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\views\\favoritesview.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\favoritesview.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\models\\author.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:models\\author.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\titanpc\\onedrive\\\u0440\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\sinema\\mads-cinema-2\\viewmodels\\favoritesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:viewmodels\\favoritesviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 11,
           "Children": [
             {
               "$type": "Bookmark",
@@ -66,77 +62,65 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "FavoritesView.axaml",
+              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\FavoritesView.axaml",
+              "RelativeDocumentMoniker": "Views\\FavoritesView.axaml",
+              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\FavoritesView.axaml",
+              "RelativeToolTip": "Views\\FavoritesView.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-23T10:45:54.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "FavoritesViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\ViewModels\\FavoritesViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\FavoritesViewModel.cs",
+              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\ViewModels\\FavoritesViewModel.cs",
+              "RelativeToolTip": "ViewModels\\FavoritesViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T10:45:43.784Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 2,
+              "Title": "RecentViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\ViewModels\\RecentViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\RecentViewModel.cs",
+              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\ViewModels\\RecentViewModel.cs",
+              "RelativeToolTip": "ViewModels\\RecentViewModel.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAAABgAAAA7AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-23T10:47:46.967Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "RecentView.axaml",
               "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\RecentView.axaml",
               "RelativeDocumentMoniker": "Views\\RecentView.axaml",
               "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\RecentView.axaml*",
               "RelativeToolTip": "Views\\RecentView.axaml*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-12-23T08:32:14.011Z",
+              "WhenOpened": "2025-12-23T10:37:47.409Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "RecentView.axaml.cs",
-              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\RecentView.axaml.cs",
-              "RelativeDocumentMoniker": "Views\\RecentView.axaml.cs",
-              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\RecentView.axaml.cs*",
-              "RelativeToolTip": "Views\\RecentView.axaml.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T08:32:13.422Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "MainWindow.axaml.cs",
-              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\MainWindow.axaml.cs",
-              "RelativeDocumentMoniker": "Views\\MainWindow.axaml.cs",
-              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\MainWindow.axaml.cs",
-              "RelativeToolTip": "Views\\MainWindow.axaml.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAFAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T07:33:47.036Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
               "Title": "MainWindow.axaml",
               "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\MainWindow.axaml",
               "RelativeDocumentMoniker": "Views\\MainWindow.axaml",
-              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\MainWindow.axaml",
-              "RelativeToolTip": "Views\\MainWindow.axaml",
+              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Views\\MainWindow.axaml*",
+              "RelativeToolTip": "Views\\MainWindow.axaml*",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2025-12-23T07:31:47.887Z",
+              "WhenOpened": "2025-12-23T10:29:06.487Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Author.cs",
-              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Models\\Author.cs",
-              "RelativeDocumentMoniker": "Models\\Author.cs",
-              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Models\\Author.cs",
-              "RelativeToolTip": "Models\\Author.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T07:29:26.966Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Film.cs",
-              "DocumentMoniker": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Models\\Film.cs",
-              "RelativeDocumentMoniker": "Models\\Film.cs",
-              "ToolTip": "C:\\Users\\TitanPC\\OneDrive\\\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u0441\u0442\u043E\u043B\\Sinema\\MADS-CINEMA-2\\Models\\Film.cs",
-              "RelativeToolTip": "Models\\Film.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAgAAAAqAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T07:29:27.016Z"
             }
           ]
         },

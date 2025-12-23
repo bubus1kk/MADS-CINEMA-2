@@ -1,6 +1,8 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="CinemaProjectt.Views.RecentView"
+              xmlns:vm="clr-namespace:CinemaProjectt.ViewModels"
+              x:DataType="vm:RecentViewModel"
              Background="#800020">
 
     <Grid>
@@ -13,11 +15,12 @@
                    Margin="0,24,0,0" />
 
         <!-- Поиск: TextBox + круглая кнопка -->
-        <StackPanel Orientation="Horizontal"
+               <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Top"
                     Margin="0,64,0,0">
-            <TextBox Watermark="Фильмы, сериалы"
+            <TextBox x:Name="SearchBox"
+                     Watermark="Поиск по названию..."
                      Width="300"
                      Height="40"
                      CornerRadius="20"
@@ -28,20 +31,20 @@
                      BorderBrush="#9370DB"
                      BorderThickness="2" />
 
-            <!-- Круглая кнопка (лупа) -->
+            <!-- Кнопка поиска -->
             <Button Width="42"
                     Height="42"
                     CornerRadius="21"
-                    Background="White"
-                    BorderBrush="#9370DB"
-                    BorderThickness="2"
-                    IsEnabled="False"
+                    Background="#339933"
+                    BorderBrush="#2D7A2D"
+                    Foreground="White"
+                    Command="{Binding PoiskCommand}"
+                    CommandParameter="{Binding #SearchBox.Text}"
                     Padding="0">
                 <TextBlock Text="🔍"
                            FontSize="16"
                            HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           Foreground="#666" />
+                           VerticalAlignment="Center" />
             </Button>
         </StackPanel>
 

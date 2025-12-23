@@ -1,6 +1,8 @@
 ﻿<UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:CinemaProjectt.ViewModels"
              x:Class="CinemaProjectt.Views.FavoritesView"
+             x:DataType="vm:FavoritesViewModel"
              Background="#800020">
 
     <Grid>
@@ -12,12 +14,13 @@
                    VerticalAlignment="Top"
                    Margin="0,24,0,0" />
 
-        <!-- Поиск: TextBox + круглая кнопка -->
+        <!-- Поиск: TextBox + кнопка поиска -->
         <StackPanel Orientation="Horizontal"
                     HorizontalAlignment="Center"
                     VerticalAlignment="Top"
                     Margin="0,64,0,0">
-            <TextBox Watermark="Фильмы, сериалы"
+            <TextBox x:Name="SearchBox"
+                     Watermark="Поиск по названию..."
                      Width="300"
                      Height="40"
                      CornerRadius="20"
@@ -28,29 +31,29 @@
                      BorderBrush="#9370DB"
                      BorderThickness="2" />
 
-            
+            <!-- Кнопка поиска -->
             <Button Width="42"
                     Height="42"
                     CornerRadius="21"
-                    Background="White"
-                    BorderBrush="#9370DB"
-                    BorderThickness="2"
-                    IsEnabled="False"
+                    Background="#339933"
+                    BorderBrush="#2D7A2D"
+                    Foreground="White"
+                    Command="{Binding PoiskCommand}"
+                    CommandParameter="{Binding #SearchBox.Text}"
                     Padding="0">
                 <TextBlock Text="🔍"
                            FontSize="16"
                            HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
-                           Foreground="#666" />
+                           VerticalAlignment="Center" />
             </Button>
         </StackPanel>
 
-        
+        <!-- Кнопка возврата на главную -->
         <Button Content="←"
+                Command="{Binding NavigateToMainCommand}"
                 Background="#339933"
                 BorderBrush="#2D7A2D"
                 Foreground="White"
-                IsEnabled="False"
                 Width="44"
                 Height="44"
                 HorizontalAlignment="Left"
@@ -63,47 +66,39 @@
                 Padding="0"
                 CornerRadius="6" />
 
-        
+        <!-- Карточки фильмов -->
         <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                      VerticalScrollBarVisibility="Auto"
-                      Margin="0,130,0,20">
-            <StackPanel HorizontalAlignment="Center">
-                <WrapPanel Orientation="Horizontal"
-                           Margin="16"
-                           HorizontalAlignment="Center">
-                    
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 1" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
+              VerticalScrollBarVisibility="Auto"
+              Margin="0,130,0,20">
+    <ItemsControl ItemsSource="{Binding FilteredFilms}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal"
+                                     Spacing="16"
+                                     HorizontalAlignment="Center" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
 
-                    
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 2" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
-
-                    
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 3" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
-
-                   
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 4" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
-                </WrapPanel>
-            </StackPanel>
-        </ScrollViewer>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Border BorderBrush="#9370DB"
+                        BorderThickness="2"
+                        CornerRadius="8"
+                        Width="150"
+                        Height="220"
+                        Background="White">
+                    <StackPanel>
+                        <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
+                        <TextBlock Text="{Binding Title}"
+                                   TextAlignment="Center"
+                                   Margin="4,4,4,0"
+                                   Foreground="#333"
+                                   FontSize="14" />
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</ScrollViewer>
     </Grid>
 </UserControl>
