@@ -8,7 +8,7 @@ namespace CinemaProjectt.Repositories;
 public class InMemoryFilmRepository : IFilmRepository
 {
     private List<Film> _films = new();
-    private List<Author> _authors = new(); // Вынесем авторов в список уровня класса
+    private List<Author> _authors = new(); 
     private int _nextId = 1;
 
     public InMemoryFilmRepository()
@@ -18,7 +18,7 @@ public class InMemoryFilmRepository : IFilmRepository
 
     private void SeedInitialData()
     {
-        // 1. Создаем авторов с правильными путями (avares://CinemaProjectt...)
+     
         var nolan = new Author
         {
             Name = "Кристофер Нолан",
@@ -26,7 +26,7 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1970, 7, 30),
             Genres = new List<string> { "Боевик", "Научная фантастика", "Триллер" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "avares://CinemaProjectt/Assets/Authors/nolan.jpg" // Исправлен путь
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/nolan.jpg" 
         };
         var tarantino = new Author
         {
@@ -35,7 +35,7 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1963, 3, 27),
             Genres = new List<string> { "Криминал", "Драма", "Триллер" },
             Career = "Режиссер, сценарист, актер",
-            ImagePath = "avares://CinemaProjectt/Assets/Authors/tarantino.jpg" // Исправлен путь
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/tarantino.jpg" 
         };
         var spielberg = new Author
         {
@@ -44,7 +44,7 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1946, 12, 18),
             Genres = new List<string> { "Приключения", "Фантастика", "Драма" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "avares://CinemaProjectt/Assets/Authors/spielberg.jpg" // Исправлен путь
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/spielberg.jpg"
         };
         var cameron = new Author
         {
@@ -53,13 +53,13 @@ public class InMemoryFilmRepository : IFilmRepository
             BirthDate = new DateTime(1954, 8, 16),
             Genres = new List<string> { "Фантастика", "Экшен", "Приключения" },
             Career = "Режиссер, сценарист, продюсер",
-            ImagePath = "avares://CinemaProjectt/Assets/Authors/kameron.jpg" // Исправлен путь
+            ImagePath = "avares://CinemaProjectt/Assets/Authors/kameron.jpg"
         };
 
-        // Сохраняем их в общий список, чтобы метод GetAllAuthors мог их вернуть
+      
         _authors = new List<Author> { nolan, tarantino, spielberg, cameron };
 
-        // 2. Добавляем фильмы с правильными путями
+       
         _films = new List<Film>
         {
             new Film
@@ -72,7 +72,7 @@ public class InMemoryFilmRepository : IFilmRepository
                 Genre = "Научная фантастика, Боевик, Триллер",
                 IsFavorite = false,
                 LastViewed = null,
-                ImagePath = "avares://CinemaProjectt/Assets/Images/nachalo.jpg" // Исправлен путь
+                ImagePath = "avares://CinemaProjectt/Assets/Images/nachalo.jpg" 
             },
             new Film
             {
@@ -84,7 +84,7 @@ public class InMemoryFilmRepository : IFilmRepository
                 Genre = "Научная фантастика, Драма, Приключения",
                 IsFavorite = false,
                 LastViewed = null,
-                ImagePath = "avares://CinemaProjectt/Assets/Images/interstellar.jpg" // Исправлен путь
+                ImagePath = "avares://CinemaProjectt/Assets/Images/interstellar.jpg" 
             },
             new Film
             {
@@ -96,7 +96,7 @@ public class InMemoryFilmRepository : IFilmRepository
                 Genre = "Боевик, Триллер, Драма",
                 IsFavorite = false,
                 LastViewed = null,
-                ImagePath = "avares://CinemaProjectt/Assets/Images/dark_knight.jpg" // Исправлен путь
+                ImagePath = "avares://CinemaProjectt/Assets/Images/dark_knight.jpg" 
             },
             new Film
             {
@@ -108,7 +108,7 @@ public class InMemoryFilmRepository : IFilmRepository
                 Genre = "Научная фантастика, Приключения, Экшен",
                 IsFavorite = false,
                 LastViewed = null,
-                ImagePath = "avares://CinemaProjectt/Assets/Images/avatar.jpg" // Исправлен путь
+                ImagePath = "avares://CinemaProjectt/Assets/Images/avatar.jpg" 
             },
             new Film
             {
@@ -120,7 +120,7 @@ public class InMemoryFilmRepository : IFilmRepository
                 Genre = "Приключения, Фантастика, Экшен",
                 IsFavorite = false,
                 LastViewed = null,
-                ImagePath = "avares://CinemaProjectt/Assets/Images/indiana.jpg" // Исправлен путь
+                ImagePath = "avares://CinemaProjectt/Assets/Images/indiana.jpg"
             }
         };
     }
@@ -130,7 +130,6 @@ public class InMemoryFilmRepository : IFilmRepository
         return _films.ToList();
     }
 
-    // Реализация нового метода
     public List<Author> GetAllAuthors()
     {
         return _authors.ToList();
