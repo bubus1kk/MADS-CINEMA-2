@@ -208,7 +208,6 @@ namespace CinemaProjectt.ViewModels
                 CurrentPage = vm;
                 IsDashboardVisible = false;
                 SetSearchBarVisibility(false);
-        }
-        }
-    
+            }
+    }
 }
