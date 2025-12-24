@@ -14,4 +14,6 @@ public interface IFilmRepository
     List<Film> GetFilmsByDate(DateTime date);
 
     List<Author> GetAllAuthors();
+    void AddAuthor(Author author);
+    void UpdateAuthor(Author author);
 }
