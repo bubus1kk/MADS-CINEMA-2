@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:CinemaProjectt.ViewModels"
+             xmlns:models="clr-namespace:CinemaProjectt.Models"
              x:Class="CinemaProjectt.Views.AddFilmView"
              x:DataType="vm:AddFilmViewModel"
              Background="#800020">

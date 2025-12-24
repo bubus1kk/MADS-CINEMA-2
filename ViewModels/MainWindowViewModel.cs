@@ -32,20 +32,14 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty]
         private string _searchText = string.Empty;
 
-        // ПРАВКА ДАТЫ: Используем DateTimeOffset для связи с календарем, 
-        // но храним как DateTime для поиска.
-        private DateTimeOffset? _selectedDateOffset;
-        public DateTimeOffset? SelectedDate
+        [ObservableProperty]
+        private DateTime? _selectedDate;
+
+        [ObservableProperty]
+        private bool _isSearchBarVisible = true;
+        public void SetSearchBarVisibility(bool isVisible)
         {
-            get => _selectedDateOffset;
-            set
-            {
-                if (SetProperty(ref _selectedDateOffset, value))
-                {
-                    // Обновляем фильтр сразу при выборе, если нужно, 
-                    // или просто сохраняем значение
-                }
-            }
+            IsSearchBarVisible = isVisible;
         }
 
         public MainWindowViewModel(IFilmRepository filmRepository)
@@ -73,7 +67,6 @@ namespace CinemaProjectt.ViewModels
             var allAuthors = _filmRepository.GetAllAuthors();
             Authors.Clear();
 
-            // Добавляем пустой элемент для сброса
             Authors.Add(new Author { Name = "Все авторы", ImagePath = "" });
 
             foreach (var author in allAuthors)
@@ -82,9 +75,36 @@ namespace CinemaProjectt.ViewModels
             }
         }
 
+        
         [RelayCommand]
         private void SearchFilms()
         {
+            ApplyFilters();
+        }
+
+        // Команда для сброса фильтра по дате
+        [RelayCommand]
+        private void ClearDateFilter()
+        {
+            SelectedDate = null;
+            ApplyFilters();
+        }
+
+        // Команда для сброса фильтра по автору
+        [RelayCommand]
+        private void ClearAuthorFilter()
+        {
+            SelectedAuthor = Authors.FirstOrDefault(a => a.Name == "Все авторы");
+            ApplyFilters();
+        }
+
+        // Команда для сброса всех фильтров
+        [RelayCommand]
+        private void ClearAllFilters()
+        {
+            SearchText = string.Empty;
+            SelectedAuthor = Authors.FirstOrDefault(a => a.Name == "Все авторы");
+            SelectedDate = null;
             ApplyFilters();
         }
 
@@ -104,10 +124,9 @@ namespace CinemaProjectt.ViewModels
                 filtered = filtered.Where(f => f.Authors != null && f.Authors.Name == SelectedAuthor.Name);
             }
 
-            // ПРАВКА ФИЛЬТРА: Явное сравнение дат
             if (SelectedDate.HasValue)
             {
-                var searchDate = SelectedDate.Value.DateTime.Date;
+                var searchDate = SelectedDate.Value.Date;
                 filtered = filtered.Where(f => f.ReleaseDate.Date == searchDate);
             }
 
@@ -131,6 +150,7 @@ namespace CinemaProjectt.ViewModels
         {
             CurrentPage = null;
             IsDashboardVisible = true;
+            SetSearchBarVisibility(true);
         }
 
         [RelayCommand]
@@ -140,10 +160,11 @@ namespace CinemaProjectt.ViewModels
             vm.OnRequestClose += () =>
             {
                 NavigateToDashboard();
-                RefreshDashboard(); // ✅ перезагрузка карточек
+                RefreshDashboard();
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -153,10 +174,11 @@ namespace CinemaProjectt.ViewModels
             vm.OnRequestClose += () =>
             {
                 NavigateToDashboard();
-                RefreshDashboard(); // ✅ авторы обновились в ComboBox
+                RefreshDashboard();
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -175,5 +197,23 @@ namespace CinemaProjectt.ViewModels
             ApplyFilters(); // или LoadAllFilms();
         }
 
+
+        private void RefreshDashboard()
+        {
+            LoadAllAuthors();
+            ApplyFilters(); 
+
+        }
+
+        //Переход на страницу избранное
+            [RelayCommand]
+            private void NavigateToFavorites()
+            {
+                var vm = new FavoritesViewModel(_filmRepository);
+                vm.OnNavigateToMain += NavigateToDashboard;
+                CurrentPage = vm;
+                IsDashboardVisible = false;
+                SetSearchBarVisibility(false);
+            }
     }
 }

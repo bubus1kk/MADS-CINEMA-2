@@ -16,10 +16,10 @@ public class Film
 
     public string ImagePath { get; set; } = "/Assets/placeholder.jpg";
 
-    public void MarkAsViewed()
-    {
-        LastViewed = DateTime.Now;
-    }
+    //public void MarkAsViewed()
+    //{
+    //    LastViewed = DateTime.Now;
+    //}
 
     public void ToggleFavorite()
     {
