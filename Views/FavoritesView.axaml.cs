@@ -1,14 +1,22 @@
 using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Markup.Xaml;
 
-namespace CinemaProjectt.Views
+namespace CinemaProjectt.Views;
+
+public partial class FavoritesView : UserControl
 {
-    public partial class FavoritesView : Window
+    public FavoritesView()
     {
-        public FavoritesView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
+
+    // —войство дл€ прив€зки поиска (вспомогательное)
+    public string SearchQuery
+    {
+        get => GetValue(SearchQueryProperty);
+        set => SetValue(SearchQueryProperty, value);
+    }
+
+    public static readonly StyledProperty<string> SearchQueryProperty =
+        AvaloniaProperty.Register<FavoritesView, string>(nameof(SearchQuery));
 }
