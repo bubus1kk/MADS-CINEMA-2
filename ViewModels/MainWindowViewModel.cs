@@ -145,6 +145,12 @@ namespace CinemaProjectt.ViewModels
             });
         }
 
+        private void RefreshDashboard()
+        {
+            LoadAllAuthors();
+            ApplyFilters(); 
+
+        }
         [RelayCommand]
         public void NavigateToDashboard()
         {
@@ -185,7 +191,7 @@ namespace CinemaProjectt.ViewModels
         private void MarkAsViewed(Film film)
         {
             if (film == null) return;
-            film.MarkAsViewed(); // ← ЭТОГО не хватало!
+            film.MarkAsViewed();
             _filmRepository.UpdateFilm(film);
         }
 
@@ -196,19 +202,8 @@ namespace CinemaProjectt.ViewModels
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
         }
-        private void RefreshDashboard()
-        {
-            LoadAllAuthors();
-            ApplyFilters(); // или LoadAllFilms();
-        }
 
 
-        private void RefreshDashboard()
-        {
-            LoadAllAuthors();
-            ApplyFilters(); 
-
-        }
 
         [RelayCommand]
         private void NavigateToRecent()
@@ -217,6 +212,7 @@ namespace CinemaProjectt.ViewModels
             vm.OnNavigateToMain += NavigateToDashboard;
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
         //Переход на страницу избранное
             [RelayCommand]
