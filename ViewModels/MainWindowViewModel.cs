@@ -165,7 +165,12 @@ namespace CinemaProjectt.ViewModels
         }
 
         [RelayCommand]
-        private void MarkAsViewed(Film film) => _filmRepository.UpdateFilm(film);
+        private void MarkAsViewed(Film film)
+        {
+            if (film == null) return;
+            film.MarkAsViewed(); // ← ЭТОГО не хватало!
+            _filmRepository.UpdateFilm(film);
+        }
 
         [RelayCommand]
         private void ToggleFavorite(Film film)
@@ -186,5 +191,13 @@ namespace CinemaProjectt.ViewModels
             IsDashboardVisible = false;
         }
 
+        [RelayCommand]
+        private void NavigateToRecent()
+        {
+            var vm = new RecentViewModel(_filmRepository);
+            vm.OnNavigateToMain += NavigateToDashboard;
+            CurrentPage = vm;
+            IsDashboardVisible = false;
+        }
     }
 }

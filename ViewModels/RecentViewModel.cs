@@ -1,42 +1,75 @@
-﻿using System;
-using System.Collections.ObjectModel;
-using System.Linq;
+﻿using CinemaProjectt.Models;
+using CinemaProjectt.Repositories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using CinemaProjectt.Models;
+using System;
+using System.Collections.ObjectModel;
+using System.Linq;
 
 namespace CinemaProjectt.ViewModels;
 
 public partial class RecentViewModel : ViewModelBase
 {
-    private readonly ObservableCollection<Film> _allFilms = new();
+    private readonly IFilmRepository _filmRepository;
+    private readonly ObservableCollection<Film> _allRecentFilms = new();
 
     [ObservableProperty]
     private ObservableCollection<Film> _filteredFilms;
 
-    public RecentViewModel()
+    public RecentViewModel(IFilmRepository filmRepository)
     {
-        _allFilms.Add(new Film { Title = "Дюна: Часть 2"});
-        _allFilms.Add(new Film { Title = "Оппенгеймер" });
-        _allFilms.Add(new Film { Title = "Барби"});
-        _allFilms.Add(new Film { Title = "Машина желаний"});
-        _allFilms.Add(new Film { Title = "Годзилла и Конг"});
+        _filmRepository = filmRepository;
+        LoadRecentFilms();
+    }
 
-        FilteredFilms = new ObservableCollection<Film>(_allFilms);
+    public RecentViewModel() : this(new InMemoryFilmRepository()) { }
+
+    private void LoadRecentFilms()
+    {
+        var recent = _filmRepository.GetAllFilms()
+                                    .Where(f => f.LastViewed.HasValue)
+                                    .OrderByDescending(f => f.LastViewed)
+                                    .ToList();
+
+        _allRecentFilms.Clear();
+        foreach (var film in recent)
+            _allRecentFilms.Add(film);
+
+        FilteredFilms = new ObservableCollection<Film>(_allRecentFilms);
     }
 
     [RelayCommand]
     private void Poisk(string? query)
     {
         var films = string.IsNullOrWhiteSpace(query)
-            ? _allFilms
-            : _allFilms.Where(f => f.Title.Contains(query, StringComparison.OrdinalIgnoreCase));
+            ? _allRecentFilms
+            : _allRecentFilms.Where(f => f.Title.Contains(query, StringComparison.OrdinalIgnoreCase));
 
         FilteredFilms = new ObservableCollection<Film>(films);
     }
 
     [RelayCommand]
     private void NavigateToMain() => OnNavigateToMain?.Invoke();
+
+    // ✅ УДАЛЕНИЕ ИЗ НЕДАВНИХ
+    [RelayCommand]
+    private void RemoveFromRecent(Film film)
+    {
+        if (film == null) return;
+        film.LastViewed = null;
+        _filmRepository.UpdateFilm(film);
+        LoadRecentFilms(); // обновить список
+    }
+
+
+    [RelayCommand]
+    private void MarkAsViewed(Film film)
+    {
+        if (film == null) return;
+        film.MarkAsViewed();
+        _filmRepository.UpdateFilm(film);
+        LoadRecentFilms();
+    }
 
     public event Action? OnNavigateToMain;
 }
