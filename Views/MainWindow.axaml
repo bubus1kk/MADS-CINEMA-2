@@ -1,5 +1,6 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		x:Name="Root"
 		xmlns:vm="using:CinemaProjectt.ViewModels"
 		xmlns:models="using:CinemaProjectt.Models"
 		xmlns:views="using:CinemaProjectt.Views"
@@ -121,12 +122,18 @@
 										</StackPanel>
 										
 										<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,5,5,5">
-											<Button Command="{Binding $parent[ItemsControl].DataContext.ToggleFavoriteCommand}" CommandParameter="{Binding}" Background="Transparent">
+											<Button Command="{Binding #Root.DataContext.ToggleFavoriteCommand}"
+											        CommandParameter="{Binding}"
+											        Background="Transparent">
 												<Image Source="/Assets/Icons/favorites.png" Width="18" Height="18"/>
 											</Button>
-											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent">
+
+											<Button Command="{Binding #Root.DataContext.MarkAsViewedCommand}"
+											        CommandParameter="{Binding}"
+											        Background="Transparent">
 												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
 											</Button>
+
 										</StackPanel>
 									</Grid>
 								</Border>
