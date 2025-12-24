@@ -57,24 +57,24 @@ public partial class FavoritesViewModel : ViewModelBase
         OnNavigateToMain?.Invoke();
     }
 
-    // ✅ УДАЛИТЬ ИЗ ИЗБРАННОГО — ТОЛЬКО ОДИН РАЗ
+    // УДАЛИТЬ ИЗ ИЗБРАННОГО
     [RelayCommand]
     private void RemoveFromFavorites(Film film)
     {
         if (film == null) return;
         film.IsFavorite = false;
         _filmRepository.UpdateFilm(film);
-        LoadFavoriteFilms(); // Обновляем UI
+        LoadFavoriteFilms(); //Обновление вьюшки
     }
 
-    // ✅ ОТМЕТИТЬ ПРОСМОТРЕННЫМ — ОБЯЗАТЕЛЬНО С [RelayCommand]
+    // ОТМЕТИТЬ ПРОСМОТРЕННЫМ
     [RelayCommand]
     private void MarkAsViewed(Film film)
     {
         if (film == null) return;
         film.LastViewed = DateTime.Now;
         _filmRepository.UpdateFilm(film);
-        // UI обновится сам — LastViewed не влияет на отображение в этом списке
+        // интерфес обновится сам
     }
 
     public event Action? OnNavigateToMain;

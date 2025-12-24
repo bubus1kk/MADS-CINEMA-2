@@ -11,7 +11,19 @@
   </UserControl.Resources>
 
   <Grid>
-    <!-- Заголовок -->
+    <Button Content="↩"
+            Command="{Binding NavigateToMainCommand}"
+            Width="44" Height="44"
+            CornerRadius="22"
+            Background="White"
+            BorderThickness="0"
+            HorizontalContentAlignment="Center"
+            VerticalContentAlignment="Center"
+            FontSize="18"
+            Margin="12,12,0,0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Top"/>
+
     <TextBlock Text="⭐ Избранное"
                FontSize="24"
                Foreground="White"
@@ -19,51 +31,31 @@
                VerticalAlignment="Top"
                Margin="0,24,0,0" />
 
-    <!-- Поиск -->
     <StackPanel Orientation="Horizontal"
                 HorizontalAlignment="Center"
                 VerticalAlignment="Top"
-                Margin="0,64,0,0">
+                Margin="0,70,0,0">
       <TextBox x:Name="SearchBox"
-               Watermark="Поиск по названию..."
-               Width="300"
-               Height="40"
+               Watermark="Фильмы, сериалы"
+               Width="300" Height="40"
                CornerRadius="20"
                Margin="0,0,10,0"
                FontSize="14"
-               Padding="12,8"
                Background="White"
-               BorderBrush="#9370DB"
-               BorderThickness="2" />
+               BorderThickness="0"
+               Padding="12,8"/>
 
       <Button Width="42"
               Height="42"
-              CornerRadius="21"
-              Background="#339933"
-              BorderBrush="#2D7A2D"
-              Foreground="White"
+              CornerRadius="20"
+              Background="White"
+              BorderThickness="0"
               Command="{Binding PoiskCommand}"
               CommandParameter="{Binding #SearchBox.Text}">
-        <TextBlock Text="🔍" FontSize="16" />
+        <Image Source="/Assets/Icons/search.png" Width="28" Height="28"/>
       </Button>
     </StackPanel>
 
-    <!-- Кнопка возврата -->
-    <Button Content="←"
-            Command="{Binding NavigateToMainCommand}"
-            Background="#339933"
-            BorderBrush="#2D7A2D"
-            Foreground="White"
-            Width="44"
-            Height="44"
-            HorizontalAlignment="Left"
-            VerticalAlignment="Top"
-            Margin="12,12,0,0"
-            FontSize="20"
-            FontWeight="Bold"
-            CornerRadius="6" />
-
-    <!-- Список фильмов -->
     <ScrollViewer HorizontalScrollBarVisibility="Disabled"
                   VerticalScrollBarVisibility="Auto"
                   Margin="0,130,0,20">
@@ -73,8 +65,6 @@
             <WrapPanel Orientation="Horizontal" Margin="20" />
           </ItemsPanelTemplate>
         </ItemsControl.ItemsPanel>
-
-        <!-- ✅ ТОЧНО КАК В MainWindow -->
         <ItemsControl.ItemTemplate>
           <DataTemplate>
             <Border Background="#e1fce6"
@@ -84,7 +74,6 @@
                     Height="360"
                     Margin="0,0,15,15">
               <Grid RowDefinitions="*, Auto">
-                <!-- Верх: обложка + название -->
                 <StackPanel Grid.Row="0">
                   <Border CornerRadius="10"
                           Width="184"
@@ -101,25 +90,19 @@
                              TextWrapping="Wrap"
                              TextAlignment="Center" />
                 </StackPanel>
-
-                <!-- Низ: кнопки — ПРАВЫЙ НИЖНИЙ УГОЛ -->
                 <StackPanel Grid.Row="1"
                             Orientation="Horizontal"
                             HorizontalAlignment="Right"
                             Spacing="5"
                             Margin="0,5,5,5">
-                  <!-- ❌ УДАЛИТЬ ИЗ ИЗБРАННОГО (заменяем Toggle → Remove) -->
                   <Button Command="{Binding $parent[ItemsControl].DataContext.RemoveFromFavoritesCommand}"
                           CommandParameter="{Binding}"
-                          Background="Transparent"
-                          ToolTip.Tip="Убрать из избранного">
+                          Background="Transparent">
                     <Image Source="/Assets/Icons/delete.png"
                            Width="18"
                            Height="18"
                            Opacity="0.5" />
                   </Button>
-
-                 
                 </StackPanel>
               </Grid>
             </Border>
