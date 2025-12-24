@@ -67,7 +67,6 @@ namespace CinemaProjectt.ViewModels
             var allAuthors = _filmRepository.GetAllAuthors();
             Authors.Clear();
 
-            // Добавляем пустой элемент для сброса
             Authors.Add(new Author { Name = "Все авторы", ImagePath = "" });
 
             foreach (var author in allAuthors)
@@ -76,7 +75,7 @@ namespace CinemaProjectt.ViewModels
             }
         }
 
-        // Поиск происходит только при нажатии кнопки
+        
         [RelayCommand]
         private void SearchFilms()
         {
@@ -161,7 +160,7 @@ namespace CinemaProjectt.ViewModels
             vm.OnRequestClose += () =>
             {
                 NavigateToDashboard();
-                RefreshDashboard(); // ✅ перезагрузка карточек
+                RefreshDashboard();
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
@@ -175,7 +174,7 @@ namespace CinemaProjectt.ViewModels
             vm.OnRequestClose += () =>
             {
                 NavigateToDashboard();
-                RefreshDashboard(); // ✅ авторы обновились в ComboBox
+                RefreshDashboard();
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
@@ -205,7 +204,7 @@ namespace CinemaProjectt.ViewModels
             private void NavigateToFavorites()
             {
                 var vm = new FavoritesViewModel(_filmRepository);
-                vm.OnNavigateToMain += NavigateToDashboard; // возврат → dashboard
+                vm.OnNavigateToMain += NavigateToDashboard;
                 CurrentPage = vm;
                 IsDashboardVisible = false;
                 SetSearchBarVisibility(false);

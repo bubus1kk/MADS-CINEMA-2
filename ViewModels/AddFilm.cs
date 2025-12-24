@@ -66,7 +66,6 @@ public partial class AddFilmViewModel : ObservableObject
         film.ReleaseDate = ReleaseDate ?? DateTime.Now;
         film.Authors = SelectedAuthor;
 
-        // картинка по умолчанию как у сидов
         if (string.IsNullOrWhiteSpace(film.ImagePath))
             film.ImagePath = "/Assets/placeholder.jpg";
 
