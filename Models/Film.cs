@@ -12,7 +12,7 @@ public class Film
     public Author? Authors;
     public string Genre { get; set; } = string.Empty;
     public bool IsFavorite { get; set; }
-    public DateTime? LastViewed { get; set; }  // ← должен быть
+    public DateTime? LastViewed { get; set; } 
 
     public string ImagePath { get; set; } = "/Assets/placeholder.jpg";
 
