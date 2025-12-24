@@ -149,8 +149,12 @@ namespace CinemaProjectt.ViewModels
         [RelayCommand]
         private void NavigateToAddFilm()
         {
-            var vm = new AddFilmViewModel();
-            vm.OnRequestClose += NavigateToDashboard;
+            var vm = new AddFilmViewModel(_filmRepository);
+            vm.OnRequestClose += () =>
+            {
+                NavigateToDashboard();
+                RefreshDashboard(); // ✅ перезагрузка карточек
+            };
             CurrentPage = vm;
             IsDashboardVisible = false;
         }
@@ -158,8 +162,12 @@ namespace CinemaProjectt.ViewModels
         [RelayCommand]
         private void NavigateToAddActor()
         {
-            var vm = new AddActorViewModel();
-            vm.OnRequestClose += NavigateToDashboard;
+            var vm = new AddActorViewModel(_filmRepository);
+            vm.OnRequestClose += () =>
+            {
+                NavigateToDashboard();
+                RefreshDashboard(); // ✅ авторы обновились в ComboBox
+            };
             CurrentPage = vm;
             IsDashboardVisible = false;
         }
@@ -174,6 +182,10 @@ namespace CinemaProjectt.ViewModels
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
         }
+        private void RefreshDashboard()
+        {
+            LoadAllAuthors();
+            ApplyFilters(); // или LoadAllFilms();
 
 
         //Переход на страницу избранное

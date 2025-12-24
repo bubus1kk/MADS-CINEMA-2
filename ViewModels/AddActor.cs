@@ -1,7 +1,8 @@
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 using CinemaProjectt.Models;
+using CinemaProjectt.Repositories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
@@ -9,9 +10,9 @@ namespace CinemaProjectt.ViewModels;
 
 public partial class AddActorViewModel : ObservableObject
 {
+    private readonly IFilmRepository _repo;
     private Author? _original;
-    
-    //добавил мшк
+
     public event Action? OnRequestClose;
 
     [ObservableProperty] private string name = string.Empty;
@@ -19,6 +20,11 @@ public partial class AddActorViewModel : ObservableObject
     [ObservableProperty] private string career = string.Empty;
     [ObservableProperty] private DateTime? birthDate;
     [ObservableProperty] private string genresText = string.Empty;
+
+    public AddActorViewModel(IFilmRepository repo)
+    {
+        _repo = repo;
+    }
 
     public bool IsEditMode => _original is not null;
 
@@ -53,25 +59,31 @@ public partial class AddActorViewModel : ObservableObject
             .Where(g => g.Length > 0)
             .ToList();
 
-        if (_original is null)
-            _original = new Author();
+        var author = _original ?? new Author();
 
-        _original.Name = Name.Trim();
-        _original.Biography = Biography.Trim();
-        _original.Career = Career.Trim();
-        _original.BirthDate = BirthDate;
-        _original.Genres = genres;
+        author.Name = Name.Trim();
+        author.Biography = Biography.Trim();
+        author.Career = Career.Trim();
+        author.BirthDate = BirthDate;
+        author.Genres = genres;
+
+        if (_original is null)
+            _repo.AddAuthor(author);
+        else
+            _repo.UpdateAuthor(author);
 
         Clear();
-
-        //добавил мшк
         OnRequestClose?.Invoke();
     }
 
     private bool CanSave() => !string.IsNullOrWhiteSpace(Name);
 
     [RelayCommand]
-    private void Back() => Clear();
+    private void Back()
+    {
+        Clear();
+        OnRequestClose?.Invoke();
+    }
 
     private void Clear()
     {
@@ -80,9 +92,6 @@ public partial class AddActorViewModel : ObservableObject
         Career = string.Empty;
         BirthDate = null;
         GenresText = string.Empty;
-
-        //добавил мшк
-        OnRequestClose?.Invoke();
     }
 
     partial void OnNameChanged(string value) => SaveCommand.NotifyCanExecuteChanged();

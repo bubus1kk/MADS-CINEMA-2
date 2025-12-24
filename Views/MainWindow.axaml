@@ -1,5 +1,6 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		x:Name="Root"
 		xmlns:vm="using:CinemaProjectt.ViewModels"
 		xmlns:models="using:CinemaProjectt.Models"
 		xmlns:views="using:CinemaProjectt.Views"
@@ -140,6 +141,7 @@
 													ToolTip.Tip="Пометить просмотренным">
 												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
 											</Button>
+
 										</StackPanel>
 									</Grid>
 								</Border>

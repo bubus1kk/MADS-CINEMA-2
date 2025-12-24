@@ -177,4 +177,23 @@ public class InMemoryFilmRepository : IFilmRepository
             .Where(f => f.ReleaseDate.Date == date.Date)
             .ToList();
     }
+    public void AddAuthor(Author author)
+    {
+        _authors.Add(author);
+    }
+
+    public void UpdateAuthor(Author author)
+    {
+        var existing = _authors.FirstOrDefault(a => a.Name == author.Name);
+        if (existing != null)
+        {
+            existing.Name = author.Name;
+            existing.Biography = author.Biography;
+            existing.BirthDate = author.BirthDate;
+            existing.Genres = author.Genres;
+            existing.Career = author.Career;
+            existing.ImagePath = author.ImagePath;
+        }
+    }
+
 }
