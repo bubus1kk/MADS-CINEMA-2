@@ -1,5 +1,6 @@
 ﻿<Window xmlns="https://github.com/avaloniaui"
 		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		x:Name="Root"
 		xmlns:vm="using:CinemaProjectt.ViewModels"
 		xmlns:models="using:CinemaProjectt.Models"
 		xmlns:views="using:CinemaProjectt.Views"
@@ -32,36 +33,34 @@
 			<RowDefinition Height="*"/>
 		</Grid.RowDefinitions>
 
-		<StackPanel Grid.Row="0"
-					Orientation="Horizontal"
-					HorizontalAlignment="Center"
-					Margin="0,20,0,10"
-					Spacing="10">
-			<TextBox Text="{Binding SearchText}"
-					 Watermark="Фильмы, сериалы"
-					 Width="300" Height="40"
-					 CornerRadius="20"
-					 Margin="0,0,10,0"
-					 FontSize="14"/>
-			<Button Command="{Binding SearchFilmsCommand}"
-					Width="42"
-					Height="42"
-					CornerRadius="20"
-					Background="White"
-					BorderThickness="0"
-					ToolTip.Tip="Выполнить поиск">
-				<Image Source="/Assets/Icons/search.png" Width="25" Height="25"/>
-			</Button>
-			<Button Command="{Binding ClearAllFiltersCommand}"
-					Width="42"
-					Height="42"
-					CornerRadius="20"
-					Background="White"
-					BorderThickness="0"
-					ToolTip.Tip="Сбросить все фильтры">
-				<Image Source="/Assets/Icons/cross.png" Width="25" Height="25"/>
-			</Button>
-		</StackPanel>
+		<Grid Grid.Row="0" IsVisible="{Binding IsSearchBarVisible}">
+			<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,10" Spacing="10">
+				<TextBox Text="{Binding SearchText}"
+						 Watermark="Фильмы, сериалы"
+						 Width="300" Height="40"
+						 CornerRadius="20"
+						 Margin="0,0,10,0"
+						 FontSize="14"/>
+				<Button Command="{Binding SearchFilmsCommand}"
+						Width="42"
+						Height="42"
+						CornerRadius="20"
+						Background="White"
+						BorderThickness="0"
+						ToolTip.Tip="Выполнить поиск">
+					<Image Source="/Assets/Icons/search.png" Width="24" Height="24"/>
+				</Button>
+				<Button Command="{Binding ClearAllFiltersCommand}"
+						Width="42"
+						Height="42"
+						CornerRadius="20"
+						Background="White"
+						BorderThickness="0"
+						ToolTip.Tip="Сбросить все фильтры">
+					<Image Source="/Assets/Icons/cross.png" Width="24" Height="24"/>
+				</Button>
+			</StackPanel>
+		</Grid>
 
 		<Grid Grid.Row="1" ColumnSpacing="15">
 			<Grid.ColumnDefinitions>
@@ -143,6 +142,7 @@
 													ToolTip.Tip="Пометить просмотренным">
 												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
 											</Button>
+
 										</StackPanel>
 									</Grid>
 								</Border>

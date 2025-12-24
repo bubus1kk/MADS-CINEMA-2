@@ -1,6 +1,7 @@
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="clr-namespace:CinemaProjectt.ViewModels"
+             xmlns:models="clr-namespace:CinemaProjectt.Models"
              x:Class="CinemaProjectt.Views.AddFilmView"
              x:DataType="vm:AddFilmViewModel"
              Background="#800020">
@@ -68,7 +69,7 @@
 
           <StackPanel Grid.Column="2" Spacing="24">
 
-            <!-- Жанр (в модели Film это Genre) -->
+            <!-- Жанр -->
             <TextBox Width="248" Height="56"
                      Background="White"
                      BorderThickness="0"
@@ -79,7 +80,7 @@
                      Watermark="Жанр"
                      Text="{Binding Genre}"/>
 
-            <!-- Дата (как в твоём AddActorView) -->
+            <!-- Дата -->
             <Border Width="248"
                     Height="56"
                     Background="White"
@@ -112,16 +113,17 @@
               </Grid>
             </Border>
 
-            <!-- Автор (в Film нет такого поля, но в UI оставим) -->
-            <TextBox Width="248" Height="56"
-                     Background="White"
-                     BorderThickness="0"
-                     CornerRadius="28"
-                     Padding="24,16"
-                     FontSize="18"
-                     Foreground="#2B2B2B"
-                     Watermark="Автор"
-                     Text="{Binding Author}"/>
+            <!-- ✅ АВТОР: ЖЕЛЕЗНЫЙ (СТРОКИ, БЕЗ ШАБЛОНОВ, БЕЗ КОНВЕРТЕРОВ) -->
+            <ComboBox Width="248" Height="56"
+                      Background="White"
+                      BorderThickness="0"
+                      CornerRadius="28"
+                      Padding="18,0"
+                      FontSize="18"
+                      Foreground="#2B2B2B"
+                      PlaceholderText="Автор"
+                      ItemsSource="{Binding AuthorNames}"
+                      SelectedItem="{Binding SelectedAuthorName}"/>
 
           </StackPanel>
         </Grid>

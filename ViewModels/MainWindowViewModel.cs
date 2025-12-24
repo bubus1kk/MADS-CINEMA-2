@@ -35,6 +35,13 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty]
         private DateTime? _selectedDate;
 
+        [ObservableProperty]
+        private bool _isSearchBarVisible = true;
+        public void SetSearchBarVisibility(bool isVisible)
+        {
+            IsSearchBarVisible = isVisible;
+        }
+
         public MainWindowViewModel(IFilmRepository filmRepository)
         {
             _filmRepository = filmRepository;
@@ -60,7 +67,6 @@ namespace CinemaProjectt.ViewModels
             var allAuthors = _filmRepository.GetAllAuthors();
             Authors.Clear();
 
-            // Добавляем пустой элемент для сброса
             Authors.Add(new Author { Name = "Все авторы", ImagePath = "" });
 
             foreach (var author in allAuthors)
@@ -69,7 +75,7 @@ namespace CinemaProjectt.ViewModels
             }
         }
 
-        // Поиск происходит только при нажатии кнопки
+        
         [RelayCommand]
         private void SearchFilms()
         {
@@ -144,24 +150,35 @@ namespace CinemaProjectt.ViewModels
         {
             CurrentPage = null;
             IsDashboardVisible = true;
+            SetSearchBarVisibility(true);
         }
 
         [RelayCommand]
         private void NavigateToAddFilm()
         {
-            var vm = new AddFilmViewModel();
-            vm.OnRequestClose += NavigateToDashboard;
+            var vm = new AddFilmViewModel(_filmRepository);
+            vm.OnRequestClose += () =>
+            {
+                NavigateToDashboard();
+                RefreshDashboard();
+            };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
         private void NavigateToAddActor()
         {
-            var vm = new AddActorViewModel();
-            vm.OnRequestClose += NavigateToDashboard;
+            var vm = new AddActorViewModel(_filmRepository);
+            vm.OnRequestClose += () =>
+            {
+                NavigateToDashboard();
+                RefreshDashboard();
+            };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -179,16 +196,18 @@ namespace CinemaProjectt.ViewModels
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
         }
-
-
-        //Переход на страницу избранное
-        [RelayCommand]
-        private void NavigateToFavorites()
+        private void RefreshDashboard()
         {
-            var vm = new FavoritesViewModel(_filmRepository);
-            vm.OnNavigateToMain += NavigateToDashboard; // возврат → dashboard
-            CurrentPage = vm;
-            IsDashboardVisible = false;
+            LoadAllAuthors();
+            ApplyFilters(); // или LoadAllFilms();
+        }
+
+
+        private void RefreshDashboard()
+        {
+            LoadAllAuthors();
+            ApplyFilters(); 
+
         }
 
         [RelayCommand]
@@ -199,5 +218,15 @@ namespace CinemaProjectt.ViewModels
             CurrentPage = vm;
             IsDashboardVisible = false;
         }
+        //Переход на страницу избранное
+            [RelayCommand]
+            private void NavigateToFavorites()
+            {
+                var vm = new FavoritesViewModel(_filmRepository);
+                vm.OnNavigateToMain += NavigateToDashboard;
+                CurrentPage = vm;
+                IsDashboardVisible = false;
+                SetSearchBarVisibility(false);
+            }
     }
 }

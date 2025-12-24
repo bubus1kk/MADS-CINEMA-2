@@ -57,24 +57,23 @@ public partial class FavoritesViewModel : ViewModelBase
         OnNavigateToMain?.Invoke();
     }
 
-    // УДАЛИТЬ ИЗ ИЗБРАННОГО
+   
     [RelayCommand]
     private void RemoveFromFavorites(Film film)
     {
         if (film == null) return;
         film.IsFavorite = false;
         _filmRepository.UpdateFilm(film);
-        LoadFavoriteFilms(); //Обновление вьюшки
+        LoadFavoriteFilms();
     }
 
-    // ОТМЕТИТЬ ПРОСМОТРЕННЫМ
+    
     [RelayCommand]
     private void MarkAsViewed(Film film)
     {
         if (film == null) return;
         film.LastViewed = DateTime.Now;
         _filmRepository.UpdateFilm(film);
-        // интерфес обновится сам
     }
 
     public event Action? OnNavigateToMain;
