@@ -174,5 +174,17 @@ namespace CinemaProjectt.ViewModels
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
         }
+
+
+        //Переход на страницу избранное
+        [RelayCommand]
+        private void NavigateToFavorites()
+        {
+            var vm = new FavoritesViewModel(_filmRepository);
+            vm.OnNavigateToMain += NavigateToDashboard; // возврат → dashboard
+            CurrentPage = vm;
+            IsDashboardVisible = false;
+        }
+
     }
 }
