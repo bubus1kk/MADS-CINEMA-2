@@ -22,6 +22,9 @@
 		<DataTemplate DataType="{x:Type vm:AddActorViewModel}">
 			<views:AddActorView/>
 		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:RecentViewModel}">
+			<views:RecentView />
+		</DataTemplate>
 	</Window.DataTemplates>
 
 	<Grid>
@@ -80,7 +83,7 @@
 					<Button Grid.Row="1" Command="{Binding NavigateToFavoritesCommand}" Content="⭐ Избранное" Background="#E0E0E0" CornerRadius="10" HorizontalAlignment="Stretch" Margin="0,5"/>
 					<Button Grid.Row="2" Command="{Binding NavigateToAddFilmCommand}" Content="+ Добавить фильм" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
 					<Button Grid.Row="3" Command="{Binding NavigateToAddActorCommand}" Content="+ Добавить автора" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
-					<Button Grid.Row="4" Content="🕒 Недавние" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
+					<Button Grid.Row="4" Command="{Binding NavigateToRecentCommand}" Content="🕒 Недавние" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
 
 					<CalendarDatePicker Grid.Row="5"
 										SelectedDate="{Binding SelectedDate}"
