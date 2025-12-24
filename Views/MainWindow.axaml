@@ -32,7 +32,8 @@
 		<StackPanel Grid.Row="0"
 					Orientation="Horizontal"
 					HorizontalAlignment="Center"
-					Margin="0,20,0,10">
+					Margin="0,20,0,10"
+					Spacing="10">
 			<TextBox Text="{Binding SearchText}"
 					 Watermark="Фильмы, сериалы"
 					 Width="300" Height="40"
@@ -44,8 +45,18 @@
 					Height="42"
 					CornerRadius="20"
 					Background="White"
-					BorderThickness="0">
-				<Image Source="/Assets/Icons/search.png" Width="28" Height="28"/>
+					BorderThickness="0"
+					ToolTip.Tip="Выполнить поиск">
+				<Image Source="/Assets/Icons/search.png" Width="25" Height="25"/>
+			</Button>
+			<Button Command="{Binding ClearAllFiltersCommand}"
+					Width="42"
+					Height="42"
+					CornerRadius="20"
+					Background="White"
+					BorderThickness="0"
+					ToolTip.Tip="Сбросить все фильтры">
+				<Image Source="/Assets/Icons/cross.png" Width="25" Height="25"/>
 			</Button>
 		</StackPanel>
 
@@ -91,7 +102,7 @@
 						<ComboBox.ItemTemplate>
 							<DataTemplate x:DataType="models:Author">
 								<StackPanel Orientation="Horizontal" Spacing="10">
-									<Image Source="{Binding ImagePath, Converter={StaticResource BitmapConverter}}" 
+									<Image Source="{Binding ImagePath, Converter={StaticResource BitmapConverter}}"
 										   Width="24" Height="24" />
 									<TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
 								</StackPanel>
@@ -119,12 +130,14 @@
 											</Border>
 											<TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
 										</StackPanel>
-										
+
 										<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,5,5,5">
-											<Button Command="{Binding $parent[ItemsControl].DataContext.ToggleFavoriteCommand}" CommandParameter="{Binding}" Background="Transparent">
+											<Button Command="{Binding $parent[ItemsControl].DataContext.ToggleFavoriteCommand}" CommandParameter="{Binding}" Background="Transparent"
+													ToolTip.Tip="Добавить в избранное">
 												<Image Source="/Assets/Icons/favorites.png" Width="18" Height="18"/>
 											</Button>
-											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent">
+											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent"
+													ToolTip.Tip="Пометить просмотренным">
 												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
 											</Button>
 										</StackPanel>
@@ -135,7 +148,7 @@
 					</ItemsControl>
 				</ScrollViewer>
 
-				<ContentControl Content="{Binding CurrentPage}" 
+				<ContentControl Content="{Binding CurrentPage}"
 								Grid.ColumnSpan="2"
 								IsVisible="{Binding !IsDashboardVisible}"/>
 			</Grid>

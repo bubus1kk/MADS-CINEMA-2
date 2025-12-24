@@ -32,21 +32,8 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty]
         private string _searchText = string.Empty;
 
-        // ПРАВКА ДАТЫ: Используем DateTimeOffset для связи с календарем, 
-        // но храним как DateTime для поиска.
-        private DateTimeOffset? _selectedDateOffset;
-        public DateTimeOffset? SelectedDate
-        {
-            get => _selectedDateOffset;
-            set
-            {
-                if (SetProperty(ref _selectedDateOffset, value))
-                {
-                    // Обновляем фильтр сразу при выборе, если нужно, 
-                    // или просто сохраняем значение
-                }
-            }
-        }
+        [ObservableProperty]
+        private DateTime? _selectedDate;
 
         public MainWindowViewModel(IFilmRepository filmRepository)
         {
@@ -82,9 +69,36 @@ namespace CinemaProjectt.ViewModels
             }
         }
 
+        // Поиск происходит только при нажатии кнопки
         [RelayCommand]
         private void SearchFilms()
         {
+            ApplyFilters();
+        }
+
+        // Команда для сброса фильтра по дате
+        [RelayCommand]
+        private void ClearDateFilter()
+        {
+            SelectedDate = null;
+            ApplyFilters();
+        }
+
+        // Команда для сброса фильтра по автору
+        [RelayCommand]
+        private void ClearAuthorFilter()
+        {
+            SelectedAuthor = Authors.FirstOrDefault(a => a.Name == "Все авторы");
+            ApplyFilters();
+        }
+
+        // Команда для сброса всех фильтров
+        [RelayCommand]
+        private void ClearAllFilters()
+        {
+            SearchText = string.Empty;
+            SelectedAuthor = Authors.FirstOrDefault(a => a.Name == "Все авторы");
+            SelectedDate = null;
             ApplyFilters();
         }
 
@@ -104,10 +118,9 @@ namespace CinemaProjectt.ViewModels
                 filtered = filtered.Where(f => f.Authors != null && f.Authors.Name == SelectedAuthor.Name);
             }
 
-            // ПРАВКА ФИЛЬТРА: Явное сравнение дат
             if (SelectedDate.HasValue)
             {
-                var searchDate = SelectedDate.Value.DateTime.Date;
+                var searchDate = SelectedDate.Value.Date;
                 filtered = filtered.Where(f => f.ReleaseDate.Date == searchDate);
             }
 
