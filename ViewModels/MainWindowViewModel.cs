@@ -35,6 +35,13 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty]
         private DateTime? _selectedDate;
 
+        [ObservableProperty]
+        private bool _isSearchBarVisible = true;
+        public void SetSearchBarVisibility(bool isVisible)
+        {
+            IsSearchBarVisible = isVisible;
+        }
+
         public MainWindowViewModel(IFilmRepository filmRepository)
         {
             _filmRepository = filmRepository;
@@ -60,7 +67,6 @@ namespace CinemaProjectt.ViewModels
             var allAuthors = _filmRepository.GetAllAuthors();
             Authors.Clear();
 
-            // Добавляем пустой элемент для сброса
             Authors.Add(new Author { Name = "Все авторы", ImagePath = "" });
 
             foreach (var author in allAuthors)
@@ -69,7 +75,7 @@ namespace CinemaProjectt.ViewModels
             }
         }
 
-        // Поиск происходит только при нажатии кнопки
+        
         [RelayCommand]
         private void SearchFilms()
         {
@@ -144,6 +150,7 @@ namespace CinemaProjectt.ViewModels
         {
             CurrentPage = null;
             IsDashboardVisible = true;
+            SetSearchBarVisibility(true);
         }
 
         [RelayCommand]
@@ -153,10 +160,11 @@ namespace CinemaProjectt.ViewModels
             vm.OnRequestClose += () =>
             {
                 NavigateToDashboard();
-                RefreshDashboard(); // ✅ перезагрузка карточек
+                RefreshDashboard();
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -166,10 +174,11 @@ namespace CinemaProjectt.ViewModels
             vm.OnRequestClose += () =>
             {
                 NavigateToDashboard();
-                RefreshDashboard(); // ✅ авторы обновились в ComboBox
+                RefreshDashboard();
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -186,7 +195,7 @@ namespace CinemaProjectt.ViewModels
         private void RefreshDashboard()
         {
             LoadAllAuthors();
-            ApplyFilters(); // или LoadAllFilms();
+            ApplyFilters(); 
 
         }
 
@@ -195,10 +204,10 @@ namespace CinemaProjectt.ViewModels
             private void NavigateToFavorites()
             {
                 var vm = new FavoritesViewModel(_filmRepository);
-                vm.OnNavigateToMain += NavigateToDashboard; // возврат → dashboard
+                vm.OnNavigateToMain += NavigateToDashboard;
                 CurrentPage = vm;
                 IsDashboardVisible = false;
+                SetSearchBarVisibility(false);
             }
-        }
-    
+    }
 }
