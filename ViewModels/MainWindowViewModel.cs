@@ -35,6 +35,13 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty]
         private DateTime? _selectedDate;
 
+        [ObservableProperty]
+        private bool _isSearchBarVisible = true;
+        public void SetSearchBarVisibility(bool isVisible)
+        {
+            IsSearchBarVisible = isVisible;
+        }
+
         public MainWindowViewModel(IFilmRepository filmRepository)
         {
             _filmRepository = filmRepository;
@@ -144,6 +151,7 @@ namespace CinemaProjectt.ViewModels
         {
             CurrentPage = null;
             IsDashboardVisible = true;
+            SetSearchBarVisibility(true);
         }
 
         [RelayCommand]
@@ -157,6 +165,7 @@ namespace CinemaProjectt.ViewModels
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -170,6 +179,7 @@ namespace CinemaProjectt.ViewModels
             };
             CurrentPage = vm;
             IsDashboardVisible = false;
+            SetSearchBarVisibility(false);
         }
 
         [RelayCommand]
@@ -186,7 +196,7 @@ namespace CinemaProjectt.ViewModels
         private void RefreshDashboard()
         {
             LoadAllAuthors();
-            ApplyFilters(); // или LoadAllFilms();
+            ApplyFilters(); 
 
         }
 
@@ -198,7 +208,8 @@ namespace CinemaProjectt.ViewModels
                 vm.OnNavigateToMain += NavigateToDashboard; // возврат → dashboard
                 CurrentPage = vm;
                 IsDashboardVisible = false;
-            }
+                SetSearchBarVisibility(false);
+        }
         }
     
 }
