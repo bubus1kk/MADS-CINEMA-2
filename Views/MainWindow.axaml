@@ -1,112 +1,144 @@
-﻿<UserControl xmlns="https://github.com/avaloniaui"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="CinemaProjectt.Views.MainWindow"
-              xmlns:vm="clr-namespace:CinemaProjectt.ViewModels"
-              x:DataType="vm:RecentViewModel"
-             Background="#800020">
+﻿<Window xmlns="https://github.com/avaloniaui"
+		xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+		xmlns:vm="using:CinemaProjectt.ViewModels"
+		xmlns:models="using:CinemaProjectt.Models"
+		xmlns:views="using:CinemaProjectt.Views"
+		xmlns:conv="using:CinemaProjectt.Converters"
+		x:Class="CinemaProjectt.Views.MainWindow"
+		Title="Сервис поиска фильмов"
+		Background="#800020"
+		RequestedThemeVariant="Light"
+		x:DataType="vm:MainWindowViewModel">
 
-    <Grid>
-        <!-- Заголовок -->
-        <TextBlock Text="Недавние фильмы"
-                   FontSize="24"
-                   Foreground="White"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Top"
-                   Margin="0,24,0,0" />
+	<Window.Resources>
+		<conv:BitmapAssetValueConverter x:Key="BitmapConverter"/>
+	</Window.Resources>
 
-        <!-- Поиск: TextBox + круглая кнопка -->
-               <StackPanel Orientation="Horizontal"
-                    HorizontalAlignment="Center"
-                    VerticalAlignment="Top"
-                    Margin="0,64,0,0">
-            <TextBox x:Name="SearchBox"
-                     Watermark="Поиск по названию..."
-                     Width="300"
-                     Height="40"
-                     CornerRadius="20"
-                     Margin="0,0,10,0"
-                     FontSize="14"
-                     Padding="12,8"
-                     Background="White"
-                     BorderBrush="#9370DB"
-                     BorderThickness="2" />
+	<Window.DataTemplates>
+		<DataTemplate DataType="{x:Type vm:AddFilmViewModel}">
+			<views:AddFilmView/>
+		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:AddActorViewModel}">
+			<views:AddActorView/>
+		</DataTemplate>
+	</Window.DataTemplates>
 
-            <!-- Кнопка поиска -->
-            <Button Width="42"
-                    Height="42"
-                    CornerRadius="21"
-                    Background="#339933"
-                    BorderBrush="#2D7A2D"
-                    Foreground="White"
-                    Command="{Binding PoiskCommand}"
-                    CommandParameter="{Binding #SearchBox.Text}"
-                    Padding="0">
-                <TextBlock Text="🔍"
-                           FontSize="16"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center" />
-            </Button>
-        </StackPanel>
+	<Grid>
+		<Grid.RowDefinitions>
+			<RowDefinition Height="Auto"/>
+			<RowDefinition Height="*"/>
+		</Grid.RowDefinitions>
 
-        <!-- Кнопка "←" — зелёная, в левом верхнем углу -->
-        <Button Content="←"
-                Background="#339933"
-                BorderBrush="#2D7A2D"
-                Foreground="White"
-                IsEnabled="False"
-                Width="44"
-                Height="44"
-                HorizontalAlignment="Left"
-                VerticalAlignment="Top"
-                Margin="12,12,0,0"
-                FontSize="22"
-                FontWeight="Bold"
-                VerticalContentAlignment="Center"
-                HorizontalContentAlignment="Center"
-                Padding="0"
-                CornerRadius="6" />
+		<StackPanel Grid.Row="0"
+					Orientation="Horizontal"
+					HorizontalAlignment="Center"
+					Margin="0,20,0,10">
+			<TextBox Text="{Binding SearchText}"
+					 Watermark="Фильмы, сериалы"
+					 Width="300" Height="40"
+					 CornerRadius="20"
+					 Margin="0,0,10,0"
+					 FontSize="14"/>
+			<Button Command="{Binding SearchFilmsCommand}"
+					Width="42"
+					Height="42"
+					CornerRadius="20"
+					Background="White"
+					BorderThickness="0">
+				<Image Source="/Assets/Icons/search.png" Width="28" Height="28"/>
+			</Button>
+		</StackPanel>
 
-        <!-- Область с карточками — ЦЕНТРИРОВАНА -->
-        <ScrollViewer HorizontalScrollBarVisibility="Disabled"
-                      VerticalScrollBarVisibility="Auto"
-                      Margin="0,130,0,20">
-            <StackPanel HorizontalAlignment="Center">
-                <WrapPanel Orientation="Horizontal"
-                           Margin="16"
-                           HorizontalAlignment="Center">
-                    <!-- Карточка 1 -->
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 1" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
+		<Grid Grid.Row="1" ColumnSpacing="15">
+			<Grid.ColumnDefinitions>
+				<ColumnDefinition Width="Auto"/>
+				<ColumnDefinition Width="*"/>
+			</Grid.ColumnDefinitions>
 
-                    <!-- Карточка 2 -->
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 2" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
+			<Border Grid.Column="0"
+					IsVisible="{Binding IsDashboardVisible}"
+					Background="White"
+					CornerRadius="20"
+					Margin="20,0,0,20"
+					Padding="15"
+					HorizontalAlignment="Left"
+					VerticalAlignment="Top"
+					Width="300"
+					Height="450">
+				<Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+					<TextBlock Grid.Row="0" Text="Главная" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+					<Button Grid.Row="1" Content="⭐ Избранное" Background="#E0E0E0" CornerRadius="10" HorizontalAlignment="Stretch" Margin="0,5"/>
+					<Button Grid.Row="2" Command="{Binding NavigateToAddFilmCommand}" Content="+ Добавить фильм" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
+					<Button Grid.Row="3" Command="{Binding NavigateToAddActorCommand}" Content="+ Добавить автора" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
+					<Button Grid.Row="4" Content="🕒 Недавние" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
 
-                    <!-- Карточка 3 -->
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 3" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
+					<CalendarDatePicker Grid.Row="5"
+										SelectedDate="{Binding SelectedDate}"
+										Background="#F5F5F5"
+										CornerRadius="10"
+										Watermark="Выберите дату выхода"
+										HorizontalAlignment="Stretch"
+										Margin="0,5"/>
 
-                    <!-- Карточка 4 -->
-                    <Border BorderBrush="#9370DB" BorderThickness="2" CornerRadius="8" Width="150" Height="220" Background="White">
-                        <StackPanel>
-                            <Rectangle Fill="#E0E0E0" Height="160" Margin="4" />
-                            <TextBlock Text="Фильм 4" TextAlignment="Center" Margin="4,4,4,0" Foreground="#333" FontSize="14" />
-                        </StackPanel>
-                    </Border>
-                </WrapPanel>
-            </StackPanel>
-        </ScrollViewer>
-    </Grid>
-</UserControl>
+					<ComboBox Grid.Row="6"
+							  PlaceholderText="Выберите автора"
+							  ItemsSource="{Binding Authors}"
+							  SelectedItem="{Binding SelectedAuthor}"
+							  Background="#F5F5F5"
+							  CornerRadius="10"
+							  HorizontalAlignment="Stretch"
+							  Margin="0,5">
+						<ComboBox.ItemTemplate>
+							<DataTemplate x:DataType="models:Author">
+								<StackPanel Orientation="Horizontal" Spacing="10">
+									<Image Source="{Binding ImagePath, Converter={StaticResource BitmapConverter}}" 
+										   Width="24" Height="24" />
+									<TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
+								</StackPanel>
+							</DataTemplate>
+						</ComboBox.ItemTemplate>
+					</ComboBox>
+				</Grid>
+			</Border>
+
+			<Grid Grid.Column="1">
+				<ScrollViewer IsVisible="{Binding IsDashboardVisible}" Margin="0,0,20,20">
+					<ItemsControl ItemsSource="{Binding FilteredFilms}">
+						<ItemsControl.ItemsPanel>
+							<ItemsPanelTemplate>
+								<WrapPanel Orientation="Horizontal" Margin="5"/>
+							</ItemsPanelTemplate>
+						</ItemsControl.ItemsPanel>
+						<ItemsControl.ItemTemplate>
+							<DataTemplate x:DataType="models:Film">
+								<Border Background="#e1fce6" CornerRadius="12" Padding="8" Width="200" Height="360" Margin="0,0,15,15">
+									<Grid RowDefinitions="*, Auto">
+										<StackPanel Grid.Row="0">
+											<Border CornerRadius="10" Width="184" Height="250" ClipToBounds="True" Margin="0,0,0,10">
+												<Image Source="{Binding ImagePath, Converter={StaticResource BitmapConverter}}" Stretch="UniformToFill"/>
+											</Border>
+											<TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+										</StackPanel>
+										
+										<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,5,5,5">
+											<Button Command="{Binding $parent[ItemsControl].DataContext.ToggleFavoriteCommand}" CommandParameter="{Binding}" Background="Transparent">
+												<Image Source="/Assets/Icons/favorites.png" Width="18" Height="18"/>
+											</Button>
+											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent">
+												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
+											</Button>
+										</StackPanel>
+									</Grid>
+								</Border>
+							</DataTemplate>
+						</ItemsControl.ItemTemplate>
+					</ItemsControl>
+				</ScrollViewer>
+
+				<ContentControl Content="{Binding CurrentPage}" 
+								Grid.ColumnSpan="2"
+								IsVisible="{Binding !IsDashboardVisible}"/>
+			</Grid>
+		</Grid>
+	</Grid>
+</Window>
