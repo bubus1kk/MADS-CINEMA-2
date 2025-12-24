@@ -21,6 +21,10 @@
 		<DataTemplate DataType="{x:Type vm:AddActorViewModel}">
 			<views:AddActorView/>
 		</DataTemplate>
+		<DataTemplate DataType="{x:Type vm:RecentViewModel}">
+			<views:RecentView/>
+		</DataTemplate>
+
 	</Window.DataTemplates>
 
 	<Grid>
@@ -70,7 +74,14 @@
 					<Button Grid.Row="1" Content="⭐ Избранное" Background="#E0E0E0" CornerRadius="10" HorizontalAlignment="Stretch" Margin="0,5"/>
 					<Button Grid.Row="2" Command="{Binding NavigateToAddFilmCommand}" Content="+ Добавить фильм" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
 					<Button Grid.Row="3" Command="{Binding NavigateToAddActorCommand}" Content="+ Добавить автора" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
-					<Button Grid.Row="4" Content="🕒 Недавние" Background="#E0E0E0" CornerRadius="20" HorizontalAlignment="Stretch" Margin="0,5"/>
+					<!-- MainWindow.axaml (кнопка для перехода на RecentView) -->
+					<Button Grid.Row="4"
+							Content="🕒 Недавние"
+							Command="{Binding NavigateToRecentCommand}"
+							Background="#E0E0E0"
+							CornerRadius="20"
+							HorizontalAlignment="Stretch"
+							Margin="0,5"/>
 
 					<CalendarDatePicker Grid.Row="5"
 										SelectedDate="{Binding SelectedDate}"
@@ -91,7 +102,7 @@
 						<ComboBox.ItemTemplate>
 							<DataTemplate x:DataType="models:Author">
 								<StackPanel Orientation="Horizontal" Spacing="10">
-									<Image Source="{Binding ImagePath, Converter={StaticResource BitmapConverter}}" 
+									<Image Source="{Binding ImagePath, Converter={StaticResource BitmapConverter}}"
 										   Width="24" Height="24" />
 									<TextBlock Text="{Binding Name}" VerticalAlignment="Center"/>
 								</StackPanel>
@@ -119,11 +130,20 @@
 											</Border>
 											<TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
 										</StackPanel>
-										
+
 										<StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="5" Margin="0,5,5,5">
-											<Button Command="{Binding $parent[ItemsControl].DataContext.ToggleFavoriteCommand}" CommandParameter="{Binding}" Background="Transparent">
-												<Image Source="/Assets/Icons/favorites.png" Width="18" Height="18"/>
+
+
+
+
+											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}"
+													CommandParameter="{Binding}"
+													Background="Transparent">
+												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
 											</Button>
+
+
+
 											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent">
 												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
 											</Button>
@@ -135,7 +155,7 @@
 					</ItemsControl>
 				</ScrollViewer>
 
-				<ContentControl Content="{Binding CurrentPage}" 
+				<ContentControl Content="{Binding CurrentPage}"
 								Grid.ColumnSpan="2"
 								IsVisible="{Binding !IsDashboardVisible}"/>
 			</Grid>

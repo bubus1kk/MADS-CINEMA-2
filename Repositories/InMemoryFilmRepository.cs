@@ -15,6 +15,15 @@ public class InMemoryFilmRepository : IFilmRepository
     {
         SeedInitialData();
     }
+    public List<Film> GetRecentFilms(int count = 10)
+    {
+        return _films
+            .Where(f => f.LastViewed.HasValue)
+            .OrderByDescending(f => f.LastViewed)
+            .Take(count)
+            .ToList();
+    }
+
 
     private void SeedInitialData()
     {

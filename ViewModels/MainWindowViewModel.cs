@@ -152,7 +152,15 @@ namespace CinemaProjectt.ViewModels
         }
 
         [RelayCommand]
-        private void MarkAsViewed(Film film) => _filmRepository.UpdateFilm(film);
+        private void MarkAsViewed(Film film)
+        {
+            if (film == null)
+                return;
+
+            film.LastViewed = DateTime.Now;
+            _filmRepository.UpdateFilm(film);
+        }
+
 
         [RelayCommand]
         private void ToggleFavorite(Film film)
@@ -161,5 +169,16 @@ namespace CinemaProjectt.ViewModels
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
         }
+        // MainWindowViewModel.cs (фрагмент, который обрабатывает переход)
+        [RelayCommand]
+        private void NavigateToRecent()
+        {
+            var vm = new RecentViewModel(_filmRepository);
+            vm.OnNavigateToMain += NavigateToDashboard; // Возврат на главную
+            CurrentPage = vm;
+            IsDashboardVisible = false;
+        }
+
+
     }
 }

@@ -1,42 +1,51 @@
-﻿using System;
+﻿// RecentViewModel.cs
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CinemaProjectt.Models;
+using CinemaProjectt.Repositories;
 
-namespace CinemaProjectt.ViewModels;
-
-public partial class RecentViewModel : ViewModelBase
+namespace CinemaProjectt.ViewModels
 {
-    private readonly ObservableCollection<Film> _allFilms = new();
-
-    [ObservableProperty]
-    private ObservableCollection<Film> _filteredFilms;
-
-    public RecentViewModel()
+    public partial class RecentViewModel : ObservableObject
     {
-        _allFilms.Add(new Film { Title = "Дюна: Часть 2"});
-        _allFilms.Add(new Film { Title = "Оппенгеймер" });
-        _allFilms.Add(new Film { Title = "Барби"});
-        _allFilms.Add(new Film { Title = "Машина желаний"});
-        _allFilms.Add(new Film { Title = "Годзилла и Конг"});
+        private readonly IFilmRepository _filmRepository;
+        private readonly ObservableCollection<Film> _allFilms = new();
 
-        FilteredFilms = new ObservableCollection<Film>(_allFilms);
+        [ObservableProperty]
+        private ObservableCollection<Film> _filteredFilms;
+
+        public RecentViewModel(IFilmRepository filmRepository)
+        {
+            _filmRepository = filmRepository;
+
+            // Загружаем все фильмы из репозитория
+            var films = _filmRepository.GetAllFilms();
+            foreach (var film in films)
+            {
+                _allFilms.Add(film);
+            }
+
+            FilteredFilms = new ObservableCollection<Film>(_allFilms);
+        }
+
+        // Команда поиска фильмов по названию
+        [RelayCommand]
+        private void Poisk(string? query)
+        {
+            var films = string.IsNullOrWhiteSpace(query)
+                ? _allFilms
+                : _allFilms.Where(f => f.Title.Contains(query, StringComparison.OrdinalIgnoreCase));
+
+            FilteredFilms = new ObservableCollection<Film>(films);
+        }
+
+        // Команда возврата на главную страницу
+        [RelayCommand]
+        private void NavigateToMain() => OnNavigateToMain?.Invoke();
+
+        public event Action? OnNavigateToMain;
     }
-
-    [RelayCommand]
-    private void Poisk(string? query)
-    {
-        var films = string.IsNullOrWhiteSpace(query)
-            ? _allFilms
-            : _allFilms.Where(f => f.Title.Contains(query, StringComparison.OrdinalIgnoreCase));
-
-        FilteredFilms = new ObservableCollection<Film>(films);
-    }
-
-    [RelayCommand]
-    private void NavigateToMain() => OnNavigateToMain?.Invoke();
-
-    public event Action? OnNavigateToMain;
 }

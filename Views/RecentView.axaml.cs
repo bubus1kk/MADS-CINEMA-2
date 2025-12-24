@@ -1,12 +1,11 @@
 using Avalonia.Controls;
 
-namespace CinemaProjectt.Views
+namespace CinemaProjectt.Views;
+
+public partial class RecentView : UserControl
 {
-    public partial class RecentView : Window
+    public RecentView()
     {
-        public RecentView()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
     }
 }
