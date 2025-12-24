@@ -1,4 +1,5 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CinemaProjectt.Models;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.ObjectModel;
@@ -54,12 +55,6 @@ public partial class FavoritesViewModel : ViewModelBase
 
     // Событие для навигации (можно заменить на INavigationAware и т.п.)
     public event Action? OnNavigateToMain;
-}
-
-// Минимальная модель фильма
-public class Film
-{
-    public string Title { get; set; } = string.Empty;
 }
 
 // Базовый ViewModel (если не используешь CommunityToolkit.Mvvm)
