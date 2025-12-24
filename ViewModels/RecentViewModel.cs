@@ -51,14 +51,14 @@ public partial class RecentViewModel : ViewModelBase
     [RelayCommand]
     private void NavigateToMain() => OnNavigateToMain?.Invoke();
 
-    // ✅ УДАЛЕНИЕ ИЗ НЕДАВНИХ
+    
     [RelayCommand]
     private void RemoveFromRecent(Film film)
     {
         if (film == null) return;
         film.LastViewed = null;
         _filmRepository.UpdateFilm(film);
-        LoadRecentFilms(); // обновить список
+        LoadRecentFilms();
     }
 
 

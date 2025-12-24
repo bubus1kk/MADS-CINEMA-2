@@ -19,7 +19,6 @@ namespace CinemaProjectt.ViewModels
         [ObservableProperty] private string _genre = "";
         [ObservableProperty] private DateTime? _releaseDate;
 
-        // ✅ железно: список строк, без шаблонов и конвертеров
         public ObservableCollection<string> AuthorNames { get; } = new();
 
         [ObservableProperty] private string? _selectedAuthorName;
@@ -67,9 +66,6 @@ namespace CinemaProjectt.ViewModels
                 Description = Description?.Trim() ?? "",
                 Genre = Genre?.Trim() ?? "",
                 ReleaseDate = ReleaseDate ?? DateTime.Now,
-
-                // Если у Film нет поля Authors/Author — НЕ ТРОГАЕМ.
-                // Автор в UI просто выбран, но в модель не пишем.
             };
 
             _repo.AddFilm(film);
