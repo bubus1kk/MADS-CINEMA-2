@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\misha\\documents\\github\\mads-cinema-2\\models\\film.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:models\\film.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\misha\\documents\\github\\mads-cinema-2\\viewmodels\\addfilm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:viewmodels\\addfilm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\misha\\documents\\github\\mads-cinema-2\\models\\author.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:models\\author.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\misha\\documents\\github\\mads-cinema-2\\viewmodels\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:viewmodels\\mainwindowviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|c:\\users\\misha\\documents\\github\\mads-cinema-2\\views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}",
+      "RelativeMoniker": "D:0:0:{2429EEED-265E-4B3E-8794-E109986A59F5}|CinemaProjectt.csproj|solutionrelative:views\\mainwindow.axaml||{6D5344A2-2FCD-49DE-A09D-6A14FD1B1224}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +22,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
@@ -34,28 +38,40 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Author.cs",
-              "DocumentMoniker": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\Models\\Author.cs",
-              "RelativeDocumentMoniker": "Models\\Author.cs",
-              "ToolTip": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\Models\\Author.cs",
-              "RelativeToolTip": "Models\\Author.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAABAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "AddFilm.cs",
+              "DocumentMoniker": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\ViewModels\\AddFilm.cs",
+              "RelativeDocumentMoniker": "ViewModels\\AddFilm.cs",
+              "ToolTip": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\ViewModels\\AddFilm.cs",
+              "RelativeToolTip": "ViewModels\\AddFilm.cs",
+              "ViewState": "AgIAADYAAAAAAAAAAAAowEUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T06:01:12.017Z",
+              "WhenOpened": "2025-12-23T23:10:57.859Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Film.cs",
-              "DocumentMoniker": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\Models\\Film.cs",
-              "RelativeDocumentMoniker": "Models\\Film.cs",
-              "ToolTip": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\Models\\Film.cs",
-              "RelativeToolTip": "Models\\Film.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "DocumentIndex": 2,
+              "Title": "MainWindow.axaml",
+              "DocumentMoniker": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\Views\\MainWindow.axaml",
+              "RelativeDocumentMoniker": "Views\\MainWindow.axaml",
+              "ToolTip": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\Views\\MainWindow.axaml",
+              "RelativeToolTip": "Views\\MainWindow.axaml",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
+              "WhenOpened": "2025-12-23T23:02:11.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "MainWindowViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\ViewModels\\MainWindowViewModel.cs",
+              "RelativeDocumentMoniker": "ViewModels\\MainWindowViewModel.cs",
+              "ToolTip": "C:\\Users\\misha\\Documents\\GitHub\\MADS-CINEMA-2\\ViewModels\\MainWindowViewModel.cs",
+              "RelativeToolTip": "ViewModels\\MainWindowViewModel.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAUwIgAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-23T06:00:48.663Z",
+              "WhenOpened": "2025-12-23T23:01:10.025Z",
               "EditorCaption": ""
             }
           ]
