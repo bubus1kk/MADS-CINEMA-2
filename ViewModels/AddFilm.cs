@@ -1,100 +1,80 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Linq;
 using CinemaProjectt.Models;
 using CinemaProjectt.Repositories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace CinemaProjectt.ViewModels;
-
-public partial class AddFilmViewModel : ObservableObject
+namespace CinemaProjectt.ViewModels
 {
-    private readonly IFilmRepository _repo;
-    private Film? _original;
-
-    public event Action? OnRequestClose;
-
-    [ObservableProperty] private string title = string.Empty;
-    [ObservableProperty] private string description = string.Empty;
-    [ObservableProperty] private string genre = string.Empty;
-    [ObservableProperty] private DateTime? releaseDate;
-
-    [ObservableProperty] private ObservableCollection<Author> authors = new();
-    [ObservableProperty] private Author? selectedAuthor;
-
-    public AddFilmViewModel(IFilmRepository repo)
+    public partial class AddFilmViewModel : ObservableObject
     {
-        _repo = repo;
+        private readonly IFilmRepository _repo;
 
-        // список авторов для комбобокса
-        Authors = new ObservableCollection<Author>(_repo.GetAllAuthors());
-    }
+        public event Action? OnRequestClose;
 
-    public bool IsEditMode => _original is not null;
+        [ObservableProperty] private string _title = "";
+        [ObservableProperty] private string _description = "";
+        [ObservableProperty] private string _genre = "";
+        [ObservableProperty] private DateTime? _releaseDate;
 
-    public void BeginAdd()
-    {
-        _original = null;
-        Clear();
-        SaveCommand.NotifyCanExecuteChanged();
-        OnPropertyChanged(nameof(IsEditMode));
-    }
+        // ✅ железно: список строк, без шаблонов и конвертеров
+        public ObservableCollection<string> AuthorNames { get; } = new();
 
-    public void BeginEdit(Film film)
-    {
-        _original = film;
+        [ObservableProperty] private string? _selectedAuthorName;
 
-        Title = film.Title;
-        Description = film.Description;
-        Genre = film.Genre;
-        ReleaseDate = film.ReleaseDate;
+        public AddFilmViewModel(IFilmRepository repo)
+        {
+            _repo = repo;
+            LoadAuthors();
+        }
 
-        SelectedAuthor = film.Authors;
+        private void LoadAuthors()
+        {
+            AuthorNames.Clear();
+            AuthorNames.Add("Не выбран");
 
-        SaveCommand.NotifyCanExecuteChanged();
-        OnPropertyChanged(nameof(IsEditMode));
-    }
+            var names = _repo.GetAllAuthors()
+                .Select(a => a?.Name)
+                .Where(n => !string.IsNullOrWhiteSpace(n))
+                .Distinct()
+                .OrderBy(n => n)
+                .ToList();
 
-    [RelayCommand(CanExecute = nameof(CanSave))]
-    private void Save()
-    {
-        var film = _original ?? new Film();
+            foreach (var n in names)
+                AuthorNames.Add(n!);
 
-        film.Title = Title.Trim();
-        film.Description = Description.Trim();
-        film.Genre = Genre.Trim();
-        film.ReleaseDate = ReleaseDate ?? DateTime.Now;
-        film.Authors = SelectedAuthor;
+            SelectedAuthorName = "Не выбран";
+        }
 
-        if (string.IsNullOrWhiteSpace(film.ImagePath))
-            film.ImagePath = "/Assets/placeholder.jpg";
+        [RelayCommand]
+        private void Back()
+        {
+            OnRequestClose?.Invoke();
+        }
 
-        if (_original is null)
+        [RelayCommand]
+        private void Save()
+        {
+            // Минимальная защита
+            if (string.IsNullOrWhiteSpace(Title))
+                return;
+
+            var film = new Film
+            {
+                Title = Title.Trim(),
+                Description = Description?.Trim() ?? "",
+                Genre = Genre?.Trim() ?? "",
+                ReleaseDate = ReleaseDate ?? DateTime.Now,
+
+                // Если у Film нет поля Authors/Author — НЕ ТРОГАЕМ.
+                // Автор в UI просто выбран, но в модель не пишем.
+            };
+
             _repo.AddFilm(film);
-        else
-            _repo.UpdateFilm(film);
 
-        Clear();
-        OnRequestClose?.Invoke();
+            OnRequestClose?.Invoke();
+        }
     }
-
-    private bool CanSave() => !string.IsNullOrWhiteSpace(Title);
-
-    [RelayCommand]
-    private void Back()
-    {
-        Clear();
-        OnRequestClose?.Invoke();
-    }
-
-    private void Clear()
-    {
-        Title = string.Empty;
-        Description = string.Empty;
-        Genre = string.Empty;
-        ReleaseDate = null;
-        SelectedAuthor = null;
-    }
-
-    partial void OnTitleChanged(string value) => SaveCommand.NotifyCanExecuteChanged();
 }

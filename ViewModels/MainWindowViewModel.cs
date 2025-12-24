@@ -191,6 +191,12 @@ namespace CinemaProjectt.ViewModels
             film.IsFavorite = !film.IsFavorite;
             _filmRepository.UpdateFilm(film);
         }
+        private void RefreshDashboard()
+        {
+            LoadAllAuthors();
+            ApplyFilters(); // или LoadAllFilms();
+        }
+
 
         private void RefreshDashboard()
         {
