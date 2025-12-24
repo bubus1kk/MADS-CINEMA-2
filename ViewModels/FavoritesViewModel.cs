@@ -1,4 +1,5 @@
 ﻿using CinemaProjectt.Models;
+using CinemaProjectt.Repositories;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
@@ -9,23 +10,29 @@ namespace CinemaProjectt.ViewModels;
 
 public partial class FavoritesViewModel : ViewModelBase
 {
-    // Исходный список фильмов
-    private readonly ObservableCollection<Film> _allFilms = new();
+    private readonly IFilmRepository _filmRepository;
+    private readonly ObservableCollection<Film> _allFavoriteFilms = new();
 
-    // Отфильтрованный список (bind к ItemsControl)
     [ObservableProperty]
     private ObservableCollection<Film> _filteredFilms;
 
-    public FavoritesViewModel()
+    public FavoritesViewModel(IFilmRepository filmRepository)
     {
-        // Инициализация тестовых данных (заменить на реальные)
-        _allFilms.Add(new Film { Title = "Интерстеллар" });
-        _allFilms.Add(new Film { Title = "Начало" });
-        _allFilms.Add(new Film { Title = "Матрица" });
-        _allFilms.Add(new Film { Title = "Властелин Колец" });
-        _allFilms.Add(new Film { Title = "Гравитация" });
+        _filmRepository = filmRepository;
+        LoadFavoriteFilms();
+    }
 
-        FilteredFilms = new ObservableCollection<Film>(_allFilms);
+    public FavoritesViewModel() : this(new InMemoryFilmRepository()) { }
+
+    private void LoadFavoriteFilms()
+    {
+        var favorites = _filmRepository.GetAllFilms()
+                                       .Where(f => f.IsFavorite)
+                                       .ToList();
+        _allFavoriteFilms.Clear();
+        foreach (var film in favorites)
+            _allFavoriteFilms.Add(film);
+        FilteredFilms = new ObservableCollection<Film>(_allFavoriteFilms);
     }
 
     [RelayCommand]
@@ -33,12 +40,13 @@ public partial class FavoritesViewModel : ViewModelBase
     {
         if (string.IsNullOrWhiteSpace(query))
         {
-            FilteredFilms = new ObservableCollection<Film>(_allFilms);
+            FilteredFilms = new ObservableCollection<Film>(_allFavoriteFilms);
         }
         else
         {
-            var result = _allFilms.Where(f => f.Title.Contains(query, StringComparison.OrdinalIgnoreCase)).ToList();
-
+            var result = _allFavoriteFilms
+                .Where(f => f.Title.Contains(query, StringComparison.OrdinalIgnoreCase))
+                .ToList();
             FilteredFilms = new ObservableCollection<Film>(result);
         }
     }
@@ -46,16 +54,28 @@ public partial class FavoritesViewModel : ViewModelBase
     [RelayCommand]
     private void NavigateToMain()
     {
-        // Пример навигации — у тебя может быть свой NavigationService
-        // Например:
-        // NavigationService.NavigateTo(nameof(MainViewModel));
-        // Или через событие/делегат:
         OnNavigateToMain?.Invoke();
     }
 
-    // Событие для навигации (можно заменить на INavigationAware и т.п.)
+    // УДАЛИТЬ ИЗ ИЗБРАННОГО
+    [RelayCommand]
+    private void RemoveFromFavorites(Film film)
+    {
+        if (film == null) return;
+        film.IsFavorite = false;
+        _filmRepository.UpdateFilm(film);
+        LoadFavoriteFilms(); //Обновление вьюшки
+    }
+
+    // ОТМЕТИТЬ ПРОСМОТРЕННЫМ
+    [RelayCommand]
+    private void MarkAsViewed(Film film)
+    {
+        if (film == null) return;
+        film.LastViewed = DateTime.Now;
+        _filmRepository.UpdateFilm(film);
+        // интерфес обновится сам
+    }
+
     public event Action? OnNavigateToMain;
 }
-
-// Базовый ViewModel (если не используешь CommunityToolkit.Mvvm)
-public partial class ViewModelBase : ObservableObject { }
