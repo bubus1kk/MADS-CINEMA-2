@@ -113,8 +113,6 @@
 
 ## Картинки
 
-### Изображение из проекта
-![Placeholder](https://raw.githubusercontent.com/bubus1kk/MADS-CINEMA-2/main/Assets/placeholder.jpg)
 
 ### Логотип технологии
 ![Avalonia Logo](https://avatars.mds.yandex.net/i?id=d015662be11bcb3e8240871d110b6f02d719e81c-8358323-images-thumbs&n=13)
