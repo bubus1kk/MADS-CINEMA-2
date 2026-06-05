@@ -135,9 +135,7 @@
 
 
 
-											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent">
-												<Image Source="/Assets/Icons/favorites.png" Width="18" Height="18"/>
-											</Button>
+
 											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}"
 													CommandParameter="{Binding}"
 													Background="Transparent">
@@ -146,7 +144,9 @@
 
 
 
-											
+											<Button Command="{Binding $parent[ItemsControl].DataContext.MarkAsViewedCommand}" CommandParameter="{Binding}" Background="Transparent">
+												<Image Source="/Assets/Icons/clock.png" Width="18" Height="18"/>
+											</Button>
 										</StackPanel>
 									</Grid>
 								</Border>
